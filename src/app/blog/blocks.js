@@ -277,7 +277,7 @@ function Photo({ b }) {
         {b.snow && <Snowfall density={2} />}
         {b.overlay && (
           <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/10 to-transparent p-6 md:p-10">
-            <p className={`${display.className} text-white text-[30px] md:text-[44px] leading-tight drop-shadow`}>{b.overlay}</p>
+            <p className={`${display.className} text-white text-[24px] sm:text-[30px] md:text-[44px] leading-tight drop-shadow`}>{b.overlay}</p>
           </div>
         )}
       </div>
