@@ -117,7 +117,7 @@ export default async function BlogPost({ params }) {
           {p.theme === 'holiday' && (
             <>
               <div className="absolute inset-0 bg-gradient-to-b from-[#0f1a21]/25 via-transparent to-[#0f1a21]/40" />
-              <Snowfall density={1.4} />
+              <Snowfall density={2.6} />
               {p.greeting && (
                 <p className={`${display.className} absolute left-5 md:left-10 bottom-5 md:bottom-8 text-white text-[28px] md:text-[46px] leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,.5)]`}>{p.greeting}</p>
               )}

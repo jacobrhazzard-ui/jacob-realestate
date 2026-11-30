@@ -274,7 +274,7 @@ function Photo({ b }) {
     <figure className={`${WIDE} my-12`}>
       <div className={`relative ${b.aspect || 'aspect-[3/2]'} overflow-hidden bg-[#e7e2d8]`}>
         <Image src={b.src} alt={b.alt || ''} fill sizes="(max-width: 900px) 100vw, 880px" className="object-cover" />
-        {b.snow && <Snowfall />}
+        {b.snow && <Snowfall density={2} />}
         {b.overlay && (
           <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/10 to-transparent p-6 md:p-10">
             <p className={`${display.className} text-white text-[30px] md:text-[44px] leading-tight drop-shadow`}>{b.overlay}</p>
@@ -310,7 +310,7 @@ function Callout({ b }) {
 function Meetup({ b }) {
   return (
     <div className={`${WIDE} my-14 relative overflow-hidden bg-[#17392b] text-white`}>
-      <Snowfall density={0.6} />
+      <Snowfall density={0.3} />
       <StringLights className="relative" />
       <div className="relative grid md:grid-cols-[1fr_1.1fr]">
         <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[420px]">
