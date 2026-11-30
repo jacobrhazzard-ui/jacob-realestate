@@ -3,7 +3,7 @@ import { getGuides } from "../guides/guides";
 import { getNeighborhoods, guideHref } from "../san-clemente-neighborhoods/neighborhoods";
 
 export async function GET() {
-  const lastModified = "2026-10-23";
+  const lastModified = "2026-11-30";
   const pages = ["", "/sell", "/buy", "/listings", "/about", "/contact", "/blog", "/san-clemente-neighborhoods", "/orange-county-cities", "/oc-relocation-guide",
     "/oc-relocation-guide/south-oc",
     "/oc-relocation-guide/central-oc",

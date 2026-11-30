@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
 import { getNeighborhood, guideHref } from '../san-clemente-neighborhoods/neighborhoods';
 import MortgageCalc from './mortgageCalc';
+import { Snowfall, StringLights } from './holiday';
 import { display, sans, kicker, kickerSm } from './fonts';
 
 export const anchor = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -225,9 +226,10 @@ function Spotlight({ b }) {
 function Event({ b }) {
   const d = new Date(`${b.date}T12:00:00`);
   return (
-    <div className={`${WIDE} my-12 border-y border-[#14181c] py-7 grid grid-cols-[88px_1fr] md:grid-cols-[120px_1fr] gap-5 md:gap-8`}>
+    <div className={`${WIDE} my-12 border-y ${b.festive ? 'border-[#9e2a2b] border-t-[3px] bg-[#fbf3ee] px-4 md:px-6' : 'border-[#14181c]'} py-7 grid grid-cols-[88px_1fr] md:grid-cols-[120px_1fr] gap-5 md:gap-8`}>
       <div className="text-center border-r border-[#d8d2c6] pr-5 md:pr-8">
-        <p className={`${kicker} text-[#1f4e66]`}>{d.toLocaleDateString('en-US', { month: 'short' })}</p>
+        {b.festive && <p aria-hidden="true" className="text-[26px] leading-none mb-2">{b.icon || '🎄'}</p>}
+        <p className={`${kicker} ${b.festive ? 'text-[#9e2a2b]' : 'text-[#1f4e66]'}`}>{d.toLocaleDateString('en-US', { month: 'short' })}</p>
         <p className={`${display.className} text-[52px] md:text-[64px] leading-none text-[#14181c] my-1`}>{d.getDate()}</p>
         <p className={`${kickerSm} text-[#5b6168]`}>{d.toLocaleDateString('en-US', { weekday: 'long' })}</p>
       </div>
@@ -270,8 +272,14 @@ function Steps({ b }) {
 function Photo({ b }) {
   return (
     <figure className={`${WIDE} my-12`}>
-      <div className="relative aspect-[3/2] bg-[#e7e2d8]">
+      <div className={`relative ${b.aspect || 'aspect-[3/2]'} overflow-hidden bg-[#e7e2d8]`}>
         <Image src={b.src} alt={b.alt || ''} fill sizes="(max-width: 900px) 100vw, 880px" className="object-cover" />
+        {b.snow && <Snowfall density={2} />}
+        {b.overlay && (
+          <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/10 to-transparent p-6 md:p-10">
+            <p className={`${display.className} text-white text-[24px] sm:text-[30px] md:text-[44px] leading-tight drop-shadow`}>{b.overlay}</p>
+          </div>
+        )}
       </div>
       {(b.caption || b.credit) && (
         <figcaption className={`${sans.className} text-[13px] leading-snug text-[#5b6168] mt-3`}>
@@ -295,6 +303,35 @@ function Callout({ b }) {
       {b.title && <p className={`${kicker} text-[#1f4e66] mb-4`}>{b.title}</p>}
       <p className={`${display.className} italic text-[24px] md:text-[28px] leading-snug text-[#14181c]`}>{b.text}</p>
     </aside>
+  );
+}
+
+// Holiday "come say hi" card: photo on one side, invitation on the other.
+function Meetup({ b }) {
+  return (
+    <div className={`${WIDE} my-14 relative overflow-hidden bg-[#17392b] text-white`}>
+      <Snowfall density={0.3} />
+      <StringLights className="relative" />
+      <div className="relative grid md:grid-cols-[1fr_1.1fr]">
+        <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[420px]">
+          <Image src={b.image} alt={b.imageAlt || ''} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" />
+        </div>
+        <div className="p-7 md:p-10 flex flex-col justify-center">
+          <p className={`${kicker} text-[#e2b33c] mb-3`}>{b.label}</p>
+          <h3 className={`${display.className} text-[30px] md:text-[36px] leading-tight mb-4`}>{b.title}</h3>
+          {b.when && <p className={`${sans.className} text-[13px] uppercase tracking-[0.12em] text-white/75 mb-4`}>{b.when}</p>}
+          <p className="text-[18px] leading-[1.65] text-white/90">{b.text}</p>
+          {b.items && (
+            <ul className={`${sans.className} mt-5 grid grid-cols-2 gap-2 text-[14px]`}>
+              {b.items.map((i) => (
+                <li key={i} className="border border-white/25 px-3 py-2">{i}</li>
+              ))}
+            </ul>
+          )}
+          {b.note && <p className={`${sans.className} text-[13px] text-white/70 mt-5`}>{b.note}</p>}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -329,6 +366,8 @@ export function Block({ b, first }) {
     case 'event': return <Event b={b} />;
     case 'callout': return <Callout b={b} />;
     case 'photo': return <Photo b={b} />;
+    case 'meetup': return <Meetup b={b} />;
+    case 'lights': return <div className={WIDE}><StringLights className="my-10" /></div>;
     case 'steps': return <Steps b={b} />;
     case 'source': return <div className={NARROW}><Source text={b.text} href={b.href} /></div>;
     default:

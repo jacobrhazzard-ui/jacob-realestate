@@ -6,6 +6,14 @@
 
 export const listingSections = [
   {
+    id: 'active',
+    eyebrow: 'Now Available',
+    title: 'Active & Coming Soon',
+    listings: [
+      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, price: '$2,800,000', status: 'Coming Soon', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, image: '/listings/154-avenida-miramar.jpg' },
+    ],
+  },
+  {
     id: 'sold-pending',
     eyebrow: 'Listing Agent',
     title: 'Sold & Pending',
@@ -34,7 +42,6 @@ export const listingSections = [
     eyebrow: 'Rentals',
     title: 'Leases',
     listings: [
-      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 2, baths: 1, sqft: 827, price: '$5,500/mo', status: 'Active', note: 'Furnished, utilities included', image: '/listings/154-avenida-miramar.jpg' },
       { address: '26061 Via Viento', city: 'Mission Viejo', beds: 4, baths: 3, sqft: 3493, price: '$8,000/mo', status: 'Active', image: '/listings/26061-via-viento.jpg' },
       { address: '1864 Laurel Rd', city: 'Oceanside', beds: 3, baths: 2, price: '$6,000/mo', status: 'Leased', image: '/listings/1864-laurel-rd.jpg' },
       { address: '34021 Granada #A', city: 'Dana Point', beds: 3, baths: 2, price: '$4,195/mo', status: 'Leased', image: '/listings/34021-granada-a.jpg' },
@@ -74,12 +81,16 @@ export function formatDate(date) {
 }
 
 // Closed sales of $1M or more, listing and buyer side, newest first.
-export function getMillionPlusSales() {
+export function getHomepageSales() {
+  // Homepage "Recent Sales" carousel: every closed sale, newest first; the newest is tagged "Just Sold".
   const side = { 'sold-pending': 'Listing Side', 'represented-buyer': 'Buyer Side' };
-  return listingSections
+  const sold = listingSections
     .filter((section) => side[section.id])
     .flatMap((section) => section.listings.map((l) => ({ ...l, side: side[section.id] })))
-    .filter((l) => l.status === 'Sold' && Number(String(l.price || '').replace(/[^0-9]/g, '')) >= 1000000)
+    .filter((l) => l.status === 'Sold')
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
     .map((l) => ({ ...l, when: formatDate(l.date) }));
+  if (!sold.length) return [];
+  const [latest, ...rest] = sold;
+  return [{ ...latest, side: `Just Sold · ${latest.side}` }, ...rest];
 }

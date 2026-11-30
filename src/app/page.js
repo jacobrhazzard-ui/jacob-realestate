@@ -8,7 +8,7 @@ import Reveal from './reveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from './footer';
-import { getMillionPlusSales } from './listingsData';
+import { getHomepageSales } from './listingsData';
 import { getPublishedPosts, formatDate } from './blog/posts';
 
 export const metadata = {
@@ -68,7 +68,7 @@ const sellSteps = [
 ];
 
 export default function Home() {
-  const sales = getMillionPlusSales();
+  const sales = getHomepageSales();
   const posts = getPublishedPosts().slice(0, 2);
 
   return (
@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* $1M+ sales */}
+        {/* Recent sales */}
         <section className="py-24 md:px-16 overflow-hidden">
           <div className="max-w-7xl mx-auto">
             <Reveal className="px-6 md:px-0 mb-4">
@@ -160,12 +160,12 @@ export default function Home() {
         {/* Featured sale */}
         <section className="relative min-h-[80vh] flex items-end text-white">
           <Image src="/cordoba4.jpeg" alt="433 E Avenida Cordoba, San Clemente, sold for $2,600,000" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-          <Reveal className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-16 pb-16 md:pb-24">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35 md:via-black/35 md:to-transparent" />
+          <Reveal className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-16 pt-28 md:pt-0 pb-16 md:pb-24">
             <p className="f2 text-xs uppercase tracking-[0.35em] text-white/70 mb-4">Featured sale &nbsp;·&nbsp; Sold over asking</p>
             <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-4xl md:text-6xl">433 E Avenida Cordoba</h2>
-            <p className="f2 text-lg text-white/80 mt-3">San Clemente &nbsp;·&nbsp; 4 bd &nbsp;·&nbsp; 3 ba &nbsp;·&nbsp; 2,549 sq ft</p>
-            <div className="grid sm:grid-cols-3 gap-8 mt-10 max-w-3xl">
+            <p className="f2 text-base md:text-lg text-white/80 mt-3">San Clemente &nbsp;·&nbsp; 4 bd &nbsp;·&nbsp; 3 ba &nbsp;·&nbsp; 2,549&nbsp;sq&nbsp;ft</p>
+            <div className="grid sm:grid-cols-3 gap-6 md:gap-8 mt-8 md:mt-10 max-w-3xl">
               <div>
                 <p className="f1 font-extralight text-4xl">$2,600,000</p>
                 <p className="f2 text-[11px] uppercase tracking-[0.25em] text-white/60 mt-2">Sale price, May 2025</p>

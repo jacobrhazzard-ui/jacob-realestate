@@ -8,6 +8,7 @@ const badgeStyles = {
   'Active Under Contract': 'bg-white text-[#2e2b28]',
   'Leased': 'bg-[#2e2b28] text-white border border-white/30',
   'Active': 'bg-emerald-700 text-white',
+  'Coming Soon': 'bg-[#123a5a] text-white',
   'Off-Market': 'bg-black text-[#d8c39e] border border-[#b29567]',
 };
 
@@ -64,7 +65,7 @@ export default function ListingCard({ listing }) {
         {note && <p className="mt-2 text-sm italic text-[#8a7350] f2">{note}</p>}
 
         <div className="flex-1 min-h-6" />
-        <div className="pt-5 flex items-end justify-between border-t border-gray-200">
+        <div className="pt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-gray-200">
           {price ? (
             <span className="text-2xl font-semibold f1">{price}</span>
           ) : cta ? null : (
@@ -74,7 +75,7 @@ export default function ListingCard({ listing }) {
           {cta && (
             <Link
               href={cta.href}
-              className="inline-block border border-gray-900 px-5 py-2 uppercase tracking-wider text-xs hover:bg-gray-900 hover:text-white transition-all duration-300"
+              className="inline-block whitespace-nowrap border border-gray-900 px-5 py-2 uppercase tracking-wider text-xs hover:bg-gray-900 hover:text-white transition-all duration-300"
             >
               {cta.label} →
             </Link>

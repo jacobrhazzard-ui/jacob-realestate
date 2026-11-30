@@ -1,5 +1,6 @@
 // llms.txt: a plain-text map of the site for AI search tools (ChatGPT, Perplexity, Claude, etc.).
 import { getPublishedPosts } from '../blog/posts';
+import { listingSections, formatDate } from '../listingsData';
 import { reviews, GOOGLE_PROFILE_URL } from '../reviews';
 import { getSanClementeNeighborhoods, getCities, guideHref } from '../san-clemente-neighborhoods/neighborhoods';
 
@@ -16,6 +17,12 @@ export async function GET() {
     .slice(0, 20)
     .map((p) => `- [${p.title}](${SITE}/blog/${p.slug}) (${p.date}): ${p.excerpt}`)
     .join('\n');
+
+  const listingLines = listingSections
+    .map((section) => `### ${section.title}\n` + section.listings
+      .map((l) => `- ${l.address}, ${l.city}${l.beds !== undefined ? ` (${typeof l.beds === 'number' ? `${l.beds} bd` : l.beds}${l.baths ? `, ${l.baths} ba` : ''}${l.sqft ? `, ${l.sqft.toLocaleString()} sq ft` : ''})` : ''}: ${l.status}${l.price ? ` ${l.price}` : ''}${l.date ? `, ${formatDate(l.date)}` : ''}${l.note ? `. ${l.note}` : ''}`)
+      .join('\n'))
+    .join('\n\n');
 
   const reviewLines = reviews
     .map((r) => `- "${r.quote}" (${r.name}, ${r.role})`)
@@ -44,6 +51,10 @@ ${posts}
 - [Central OC](${SITE}/oc-relocation-guide/central-oc)
 - [North OC](${SITE}/oc-relocation-guide/north-oc)
 - [East OC](${SITE}/oc-relocation-guide/east-oc)
+
+## Listings and recent sales (Jacob's own transactions)
+- [All listings and sales](${SITE}/listings)
+${listingLines}
 
 ## Client reviews (in clients' own words)
 - [All client reviews](${SITE}/testimonials)
