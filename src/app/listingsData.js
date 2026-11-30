@@ -81,9 +81,8 @@ export function formatDate(date) {
 }
 
 // Closed sales of $1M or more, listing and buyer side, newest first.
-export function getMillionPlusSales() {
-  // Homepage "Recent Sales" carousel: the newest closed sale always leads as "Just Sold"
-  // (whatever the price), followed by the $1M+ sales, newest first.
+export function getHomepageSales() {
+  // Homepage "Recent Sales" carousel: every closed sale, newest first; the newest is tagged "Just Sold".
   const side = { 'sold-pending': 'Listing Side', 'represented-buyer': 'Buyer Side' };
   const sold = listingSections
     .filter((section) => side[section.id])
@@ -93,6 +92,5 @@ export function getMillionPlusSales() {
     .map((l) => ({ ...l, when: formatDate(l.date) }));
   if (!sold.length) return [];
   const [latest, ...rest] = sold;
-  const price = (l) => Number(String(l.price || '').replace(/[^0-9]/g, ''));
-  return [{ ...latest, side: `Just Sold · ${latest.side}` }, ...rest.filter((l) => price(l) >= 1000000)];
+  return [{ ...latest, side: `Just Sold · ${latest.side}` }, ...rest];
 }

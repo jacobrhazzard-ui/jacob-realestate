@@ -8,7 +8,7 @@ import Reveal from './reveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from './footer';
-import { getMillionPlusSales } from './listingsData';
+import { getHomepageSales } from './listingsData';
 import { getPublishedPosts, formatDate } from './blog/posts';
 
 export const metadata = {
@@ -68,7 +68,7 @@ const sellSteps = [
 ];
 
 export default function Home() {
-  const sales = getMillionPlusSales();
+  const sales = getHomepageSales();
   const posts = getPublishedPosts().slice(0, 2);
 
   return (
@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* $1M+ sales */}
+        {/* Recent sales */}
         <section className="py-24 md:px-16 overflow-hidden">
           <div className="max-w-7xl mx-auto">
             <Reveal className="px-6 md:px-0 mb-4">
