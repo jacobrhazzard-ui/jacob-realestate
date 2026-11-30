@@ -60,3 +60,4 @@ Montserrat  */
 
 /* Keep third-party widgets (IDX carousel tooltips) from causing sideways scrolling on phones */
 html, body { overflow-x: clip; }
+@media (max-width: 767px) { .idx-tooltip { display: none !important; } }
