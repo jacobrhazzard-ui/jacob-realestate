@@ -6,6 +6,14 @@
 
 export const listingSections = [
   {
+    id: 'active',
+    eyebrow: 'Now Available',
+    title: 'Active & Coming Soon',
+    listings: [
+      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, price: '$2,800,000', status: 'Coming Soon', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, image: '/listings/154-avenida-miramar.jpg' },
+    ],
+  },
+  {
     id: 'sold-pending',
     eyebrow: 'Listing Agent',
     title: 'Sold & Pending',
@@ -34,7 +42,6 @@ export const listingSections = [
     eyebrow: 'Rentals',
     title: 'Leases',
     listings: [
-      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 2, baths: 1, sqft: 827, price: '$5,500/mo', status: 'Active', note: 'Furnished, utilities included', image: '/listings/154-avenida-miramar.jpg' },
       { address: '26061 Via Viento', city: 'Mission Viejo', beds: 4, baths: 3, sqft: 3493, price: '$8,000/mo', status: 'Active', image: '/listings/26061-via-viento.jpg' },
       { address: '1864 Laurel Rd', city: 'Oceanside', beds: 3, baths: 2, price: '$6,000/mo', status: 'Leased', image: '/listings/1864-laurel-rd.jpg' },
       { address: '34021 Granada #A', city: 'Dana Point', beds: 3, baths: 2, price: '$4,195/mo', status: 'Leased', image: '/listings/34021-granada-a.jpg' },
