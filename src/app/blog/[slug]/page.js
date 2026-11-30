@@ -6,6 +6,7 @@ import { getPublishedPosts, getPost, formatDate } from '../posts';
 import { getNeighborhood, guideHref } from '../../san-clemente-neighborhoods/neighborhoods';
 import Image from 'next/image';
 import { Block, anchor } from '../blocks';
+import { Snowfall, StringLights } from '../holiday';
 import { display, serif, sans, kicker, kickerSm } from '../fonts';
 import { JsonLd, SITE, agent, author, placeFor, breadcrumbs } from '../../jsonld';
 
@@ -91,10 +92,13 @@ export default async function BlogPost({ params }) {
         </div>
       </header>
 
+      {p.theme === 'holiday' && <StringLights className="bg-[#faf8f4]" />}
+
       {/* Headline */}
       <section className="max-w-[880px] mx-auto px-5 md:px-8 pt-12 md:pt-16 text-center">
-        <p className={`${kicker} text-[#1f4e66] mb-5`}>
+        <p className={`${kicker} ${p.theme === 'holiday' ? 'text-[#9e2a2b]' : 'text-[#1f4e66]'} mb-5`}>
           <Link href="/blog" className="hover:underline">{p.category}</Link>
+          {p.theme === 'holiday' && <span> &nbsp;·&nbsp; Holiday Edition</span>}
         </p>
         <h1 className={`${display.className} text-[34px] md:text-[54px] leading-[1.08] tracking-tight text-[#14181c] mb-6`}>{p.title}</h1>
         {p.excerpt && <p className={`${serif.className} italic text-[19px] md:text-[22px] leading-snug text-[#3c4248] max-w-[720px] mx-auto mb-8`}>{p.excerpt}</p>}
@@ -108,8 +112,17 @@ export default async function BlogPost({ params }) {
 
       {/* Lead photo */}
       <figure className="max-w-[1100px] mx-auto px-0 md:px-8 mt-10">
-        <div className="relative aspect-[16/9] md:aspect-[21/9] bg-[#e7e2d8]">
+        <div className="relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-[#e7e2d8]">
           <Image src={p.image || '/photos/san-clemente/pier-bowl-aerial-dusk.jpg'} alt={p.imageAlt || ''} fill priority sizes="(max-width: 1100px) 100vw, 1100px" className="object-cover" />
+          {p.theme === 'holiday' && (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0f1a21]/25 via-transparent to-[#0f1a21]/40" />
+              <Snowfall density={1.4} />
+              {p.greeting && (
+                <p className={`${display.className} absolute left-5 md:left-10 bottom-5 md:bottom-8 text-white text-[28px] md:text-[46px] leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,.5)]`}>{p.greeting}</p>
+              )}
+            </>
+          )}
         </div>
         {p.imageAlt && <figcaption className={`${sans.className} text-[12px] text-[#6b7178] mt-2 px-5 md:px-0`}>{p.imageAlt}</figcaption>}
       </figure>
