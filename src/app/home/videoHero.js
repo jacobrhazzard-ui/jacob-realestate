@@ -5,10 +5,11 @@ import Link from 'next/link';
 import Navigation from '../navbar';
 
 // Full-screen video hero. Falls back to the poster image for visitors who
-// prefer reduced motion or whose browser blocks autoplay.
+// prefer reduced motion. If a phone blocks autoplay, the poster shows until the
+// first touch or scroll starts the video.
 export default function VideoHero() {
   const ref = useRef(null);
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState(false); // only for reduced-motion visitors
   const [src, setSrc] = useState(null);
 
   useEffect(() => {
@@ -21,7 +22,37 @@ export default function VideoHero() {
 
   useEffect(() => {
     const v = ref.current;
-    if (v && src) v.play().catch(() => setStill(true));
+    if (!v || !src) return;
+    // iOS (Safari, iMessage's in-app browser, Low Power Mode) is strict about autoplay:
+    // force the muted/inline flags as attributes, keep retrying, and start on the
+    // visitor's first touch or scroll if the phone blocked the automatic start.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    const tryPlay = () => {
+      if (!v.paused) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    const events = ['touchstart', 'touchend', 'click', 'scroll', 'keydown'];
+    const onGesture = () => tryPlay();
+    const onVisible = () => { if (document.visibilityState === 'visible') tryPlay(); };
+    const onPlaying = () => events.forEach((e) => window.removeEventListener(e, onGesture));
+    events.forEach((e) => window.addEventListener(e, onGesture, { passive: true }));
+    document.addEventListener('visibilitychange', onVisible);
+    v.addEventListener('canplay', tryPlay);
+    v.addEventListener('loadeddata', tryPlay);
+    v.addEventListener('playing', onPlaying);
+    tryPlay();
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, onGesture));
+      document.removeEventListener('visibilitychange', onVisible);
+      v.removeEventListener('canplay', tryPlay);
+      v.removeEventListener('loadeddata', tryPlay);
+      v.removeEventListener('playing', onPlaying);
+    };
   }, [src]);
 
   return (
