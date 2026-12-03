@@ -8,7 +8,7 @@ import Reveal from './reveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from './footer';
-import { getHomepageSales } from './listingsData';
+import { getHomepageSales, listingSections } from './listingsData';
 import { getPublishedPosts, formatDate } from './blog/posts';
 
 export const metadata = {
@@ -69,6 +69,7 @@ const sellSteps = [
 
 export default function Home() {
   const sales = getHomepageSales();
+  const comingSoon = (listingSections.find((sec) => sec.id === 'active')?.listings || []).filter((l) => l.status === 'Coming Soon' || l.status === 'Active');
   const posts = getPublishedPosts().slice(0, 2);
 
   return (
@@ -102,6 +103,31 @@ export default function Home() {
           </div>
           <p className="f2 text-[10px] text-white/40 text-center mt-10">Brokerage figures for Luxre Realty, Inc. (CA DRE# 01897290), as published at luxrerealty.com.</p>
         </section>
+
+        {/* Coming soon / active listings (from listingsData.js) */}
+        {comingSoon.map((l) => (
+          <section key={l.address} id="coming-soon" className="grid lg:grid-cols-2 bg-[#123a5a] text-white">
+            <div className="relative h-[46vh] sm:h-[56vh] lg:h-auto lg:min-h-[560px]">
+              <Image src={l.image} alt={`${l.address}, ${l.city}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <span className="absolute top-5 left-5 bg-white text-[#123a5a] f2 text-[11px] uppercase tracking-[0.25em] font-semibold px-3 py-1.5">{l.status}</span>
+            </div>
+            <div className="flex items-center px-6 py-16 md:px-16 lg:px-20">
+              <Reveal className="max-w-lg">
+                <p className="f2 text-xs uppercase tracking-[0.35em] text-white/60 mb-5">{l.status === 'Coming Soon' ? 'Coming soon · My new listing' : 'Just listed'}</p>
+                <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-4xl md:text-5xl leading-tight">{l.address}</h2>
+                <p className="f2 text-base md:text-lg text-white/75 mt-3">{[l.city, l.beds && `${l.beds} bd`, l.baths && `${l.baths} ba`].filter(Boolean).join('  ·  ')}</p>
+                {l.note && <p className="f2 text-lg text-[#d8c39e] italic mt-6">{l.note}</p>}
+                {l.price && <p className="f1 font-extralight text-4xl md:text-5xl mt-8">{l.price}</p>}
+                <div className="flex flex-wrap gap-4 mt-10">
+                  {l.cta && (
+                    <a href={l.cta.href} className="inline-block f2 text-sm uppercase tracking-[0.2em] bg-white text-[#123a5a] px-8 py-4 hover:bg-[#d8c39e] transition">{l.cta.label}</a>
+                  )}
+                  <Link href="/listings#active" className="inline-block f2 text-sm uppercase tracking-[0.2em] border border-white/70 px-8 py-4 hover:bg-white hover:text-[#123a5a] transition">All listings</Link>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        ))}
 
         {/* Introduction */}
         <section id="about" className="grid lg:grid-cols-2 bg-white">
