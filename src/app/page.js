@@ -113,7 +113,7 @@ export default function Home() {
             </div>
             <div className="flex items-center px-6 py-16 md:px-16 lg:px-20">
               <Reveal className="max-w-lg">
-                <p className="f2 text-xs uppercase tracking-[0.35em] text-white/60 mb-5">{l.status === 'Coming Soon' ? 'Coming soon · My new listing' : 'Just listed'}</p>
+                <p className="f2 text-xs uppercase tracking-[0.35em] text-white/60 mb-5">{l.status === 'Coming Soon' ? 'Coming soon' : 'Just listed'}</p>
                 <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-4xl md:text-5xl leading-tight">{l.address}</h2>
                 <p className="f2 text-base md:text-lg text-white/75 mt-3">{[l.city, l.beds && `${l.beds} bd`, l.baths && `${l.baths} ba`].filter(Boolean).join('  ·  ')}</p>
                 {l.note && <p className="f2 text-lg text-[#d8c39e] italic mt-6">{l.note}</p>}
