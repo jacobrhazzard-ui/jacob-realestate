@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { Phone, MessageSquare, Check, ArrowRight, ChevronDown, Camera, Film, LayoutGrid, Megaphone, LineChart, Hammer, Handshake, KeyRound, Home } from 'lucide-react';
 import SellerForm from './sellerForm';
+import SocialReels, { INSTAGRAM } from './socialReels';
 import ReviewQuote from '../../reviewQuote';
 import SalesCarousel from '../../home/salesCarousel';
 import { getHomepageSales } from '../../listingsData';
@@ -167,7 +168,7 @@ export default function SellerLanding() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
             { v: 'Born & raised', l: 'In San Clemente' },
-            { v: '~10K', l: 'Social followers' },
+            { v: INSTAGRAM.followers, l: 'Instagram followers' },
             { v: 'Zillow Showcase', l: 'Premium listing exposure' },
             { v: '$2B+', l: 'Luxre Realty sales volume' },
           ].map((s) => (
@@ -241,6 +242,8 @@ export default function SellerLanding() {
           </div>
         </div>
       </section>
+
+      <SocialReels onCta={scrollToForm} />
 
       {/* Market snapshot */}
       <section className="py-16 sm:py-24 px-4 sm:px-6">

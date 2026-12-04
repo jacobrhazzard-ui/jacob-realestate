@@ -119,7 +119,7 @@ export default function ContactPage() {
                             {/* Social Card */}
                             <div className="bg-white/10 backdrop-blur-md border border-white/20 p-8 text-center text-white hover:scale-105 transition-transform duration-300 w-full md:w-1/3 hidden md:block">
                                 <div className="flex justify-center space-x-4 mb-4">
-                                    <Link href="https://www.instagram.com/jacobhazzardrealestate/" target="_blank" rel="noopener noreferrer" className="text-4xl hover:text-white/80 transition">
+                                    <Link href="https://www.instagram.com/jacobrhazzard/" target="_blank" rel="noopener noreferrer" className="text-4xl hover:text-white/80 transition">
                                         <FontAwesomeIcon icon={faInstagram} />
                                     </Link>
                                     <Link href="https://www.linkedin.com/in/jacob-hazzard-ocrealtor" target="_blank" rel="noopener noreferrer" className="text-4xl hover:text-white/80 transition">
@@ -131,7 +131,7 @@ export default function ContactPage() {
                                 <p className="text-sm f2 text-white/60 mt-2">Market insights & tours</p>
                             </div>
                             <div className="flex justify-center space-x-4 mb-4 md:hidden">
-                                <Link href="https://www.instagram.com/jacobhazzardrealestate/" target="_blank" rel="noopener noreferrer" className="text-2xl text-white/100 transition">
+                                <Link href="https://www.instagram.com/jacobrhazzard/" target="_blank" rel="noopener noreferrer" className="text-2xl text-white/100 transition">
                                     <FontAwesomeIcon icon={faInstagram} />
                                 </Link>
                                 <Link href="https://www.linkedin.com/in/jacob-hazzard-ocrealtor" target="_blank" rel="noopener noreferrer" className="text-2xl text-white/100 transition">
