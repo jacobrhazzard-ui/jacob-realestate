@@ -2,27 +2,30 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Phone, MessageSquare, X } from 'lucide-react';
 
 // Small "call or text Jacob" card, bottom-right. Appears after a short delay,
 // stays closed for the rest of the visit once dismissed.
 export default function ContactPopup() {
   const [open, setOpen] = useState(false);
+  // Ad landing pages (/lp/...) have their own call bar, so skip the popup there.
+  const onLanding = (usePathname() || '').startsWith('/lp/');
 
   useEffect(() => {
     let dismissed = false;
     try { dismissed = sessionStorage.getItem('jh-popup-closed') === '1'; } catch {}
-    if (dismissed) return;
+    if (dismissed || onLanding) return;
     const t = setTimeout(() => setOpen(true), 12000);
     return () => clearTimeout(t);
-  }, []);
+  }, [onLanding]);
 
   const close = () => {
     setOpen(false);
     try { sessionStorage.setItem('jh-popup-closed', '1'); } catch {}
   };
 
-  if (!open) return null;
+  if (!open || onLanding) return null;
 
   return (
     <>

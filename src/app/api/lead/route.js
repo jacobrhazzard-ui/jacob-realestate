@@ -29,12 +29,19 @@ function buildEvent(kind, d) {
   const lines = Object.entries(d)
     .filter(([k, v]) => v && !['firstName', 'lastName', 'name', 'email', 'phone', 'kind'].includes(k))
     .map(([k, v]) => `${k}: ${v}`);
+  // Ad landing pages (/lp/...): tag the lead and, when it came from a
+  // Facebook/Instagram ad (utm_source or fbclid), use that as the FUB lead source.
+  const fromMetaAd = Boolean(d.fbclid) || /facebook|instagram|^fb$|^ig$|meta/i.test(d.utm_source || '');
+  if (d.lp) {
+    person.tags.push('Seller Landing Page');
+    if (fromMetaAd) person.tags.push('Facebook/IG Ad');
+  }
   const event = {
-    source: 'jacobhazzardrealestate.com',
+    source: d.lp && fromMetaAd ? 'Facebook/Instagram Ad' : 'jacobhazzardrealestate.com',
     system: 'JH Website',
     type: kind === 'seller' ? 'Seller Inquiry' : kind === 'newsletter' ? 'Registration' : 'General Inquiry',
     message: lines.join('\n'),
-    description: kind === 'seller' ? 'Home value request from website' : kind === 'newsletter' ? 'Signed up for weekly market notes on the website' : 'Buyer inquiry from website',
+    description: d.lp ? `Home value request from seller landing page (${d.lp})` : kind === 'seller' ? 'Home value request from website' : kind === 'newsletter' ? 'Signed up for weekly market notes on the website' : 'Buyer inquiry from website',
     person,
   };
   if (kind === 'seller' && d.address) {
@@ -75,7 +82,7 @@ export async function POST(req) {
     const r = await fetch(FORMSPREE[kind === 'newsletter' ? 'buyer' : kind], {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, _subject: kind === 'seller' ? 'New Home Value Request' : kind === 'newsletter' ? 'New Market Notes Subscriber' : 'New Home Buyer Inquiry' }),
+      body: JSON.stringify({ ...data, _subject: kind === 'seller' ? (data.lp ? 'New Seller Lead - Ad Landing Page' : 'New Home Value Request') : kind === 'newsletter' ? 'New Market Notes Subscriber' : 'New Home Buyer Inquiry' }),
     });
     results.formspree = r.status;
   } catch (e) {
