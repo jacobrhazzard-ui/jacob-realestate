@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Script from 'next/script';
 import { Phone, MessageSquare, Check, ArrowRight, ChevronDown, Camera, Film, LayoutGrid, Megaphone, LineChart, Hammer, Handshake, KeyRound, Home } from 'lucide-react';
 import SellerForm from './sellerForm';
@@ -258,7 +259,7 @@ export default function SellerLanding() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-gray-400 leading-relaxed">{MARKET.source} <a href="/blog" className="underline">Read the latest Market Notes</a>.</p>
+          <p className="mt-4 text-xs text-gray-400 leading-relaxed">{MARKET.source} <Link href="/blog" className="underline">Read the latest Market Notes</Link>.</p>
         </div>
       </section>
 
@@ -363,8 +364,8 @@ export default function SellerLanding() {
         <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-gray-700 flex flex-col md:flex-row md:justify-between gap-3 text-xs text-gray-500">
           <p>Equal Housing Opportunity. Market data deemed reliable but not guaranteed. Not intended to solicit homes currently listed with another agent.</p>
           <div className="flex gap-5">
-            <a href="/privacy-policy" className="hover:text-white">Privacy Policy</a>
-            <a href="/terms-of-use" className="hover:text-white">Terms of Use</a>
+            <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms-of-use" className="hover:text-white">Terms of Use</Link>
           </div>
         </div>
       </footer>

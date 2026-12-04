@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, ArrowLeft, CheckCircle, Lock, Phone } from 'lucide-react';
 
 // Two-step seller form for the ad landing page. Step 1 asks about the home
@@ -164,7 +165,7 @@ export default function SellerForm({ id, compact = false }) {
             <a href="tel:+19492919395" className="flex items-center gap-1 text-gray-500 hover:text-gray-900"><Phone className="h-3.5 w-3.5" aria-hidden="true" />Rather talk? (949) 291-9395</a>
           </div>
           <p className="text-[11px] text-gray-400 leading-relaxed">
-            I&apos;ll only use your info to send your valuation and follow up about your home. See the <a href="/privacy-policy" className="underline">privacy policy</a>.
+            I&apos;ll only use your info to send your valuation and follow up about your home. See the <Link href="/privacy-policy" className="underline">privacy policy</Link>.
           </p>
         </form>
       )}
