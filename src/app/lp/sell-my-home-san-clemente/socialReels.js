@@ -128,7 +128,7 @@ export default function SocialReels({ onCta, phone, tel }) {
         <div>
           <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-[1.08]">Picture your home on Instagram, Facebook, TikTok and YouTube.</h2>
           <p className="mt-5 text-lg leading-relaxed text-[#d3dee2] max-w-xl">
-            I turn listings into short video tours that people actually watch, with over a million views a month across my accounts. Before and after your home hits the MLS, buyers are already seeing it.
+            I turn listings into short video tours that people actually watch, with over a million views a month across my accounts. That means buyers start noticing your home early.
           </p>
         </div>
         <div>

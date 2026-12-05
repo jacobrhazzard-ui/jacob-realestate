@@ -50,7 +50,7 @@ export default function ZillowShowcase() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['Priority placement', 'Map standout', 'Premium layout', 'Floor plan & tour', 'Emailed to buyers', 'Buyers reach me'].map((c, i) => (
+            {['Top of search', 'Stands out on the map', 'Full-screen photos', 'Floor plan & tour', 'Sent to matching buyers', 'My contact info on it'].map((c, i) => (
               <span key={c} className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold ${i === 0 ? 'bg-[#12303d] text-[#f5f1e7]' : 'bg-[#fbf8f1] border border-[#dcd5c4]'}`}>
                 <Check className="h-3.5 w-3.5 text-[#c9a96e]" aria-hidden="true" />{c}
               </span>

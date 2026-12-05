@@ -68,7 +68,7 @@ export default function SellerForm({ id }) {
         <Image src="/brand/headshot-square.jpg" alt="Jacob Hazzard" width={56} height={56} className="h-14 w-14 rounded-full object-cover object-top" />
         <div>
           <h2 className="lp-serif text-[1.55rem] leading-tight">Talk to Jacob about selling</h2>
-          <p className="text-sm text-[#5b6466]">I&apos;ll answer or call you back personally.</p>
+          <p className="text-sm text-[#5b6466]">You&apos;ll hear back from me directly.</p>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export default function SellerForm({ id }) {
             {status === 'sending' ? 'Sending…' : 'Talk to Jacob →'}
           </button>
           <p className="text-center text-xs text-[#5b6466]">
-            Free and no obligation. Prefer to call or text? <a href="tel:+19492919395" className="font-semibold text-[#1e2a2e]">(949) 291-9395</a>
+            No cost, no pressure. Rather call or text? <a href="tel:+19492919395" className="font-semibold text-[#1e2a2e]">(949) 291-9395</a>
           </p>
           <p className="text-center text-[11px] text-[#8a8f8c]">See the <Link href="/privacy-policy" className="underline">privacy policy</Link>.</p>
         </form>

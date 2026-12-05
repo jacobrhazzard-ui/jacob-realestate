@@ -41,27 +41,27 @@ const promises = [
 ];
 
 const steps = [
-  { t: 'Strategic pricing', d: 'I walk your home, pull the sales that truly compare, and show you the numbers, so you net the most money in the shortest time.' },
-  { t: 'Prep without the headaches', d: 'Honest advice from years of renovation experience on what to fix and what to skip, plus trusted vendors for repairs, cleaning and staging.' },
-  { t: 'Marketing that reaches buyers', d: 'Professional photos and video, Zillow Showcase, every major home site, and video tours for my 19K+ followers.' },
-  { t: 'Showings and offers', d: 'I handle showings and negotiate every offer and inspection request myself.' },
-  { t: 'A smooth escrow, start to finish', d: 'Inspections, appraisal and paperwork, with me by your side right up to closing day.' },
+  { t: 'Pricing backed by real sales', d: 'I walk your home, pull the sales that truly compare, and show you the numbers, so your price is set to sell.' },
+  { t: 'Getting your home ready, the easy way', d: 'Honest advice from years of renovation experience on what to fix and what to skip, plus trusted vendors for repairs, cleaning and staging.' },
+  { t: 'Getting it in front of buyers', d: 'Professional photos and video, Zillow Showcase, every major home site, and video tours for my 19K+ followers.' },
+  { t: 'Tours and negotiation', d: 'I handle showings and negotiate every offer and inspection request myself.' },
+  { t: 'Escrow, handled to the finish line', d: 'Inspections, appraisal and paperwork, with me by your side right up to closing day.' },
 ];
 
 const factors = [
-  { t: 'Your equity', d: 'If you’ve owned for a while, your equity may cover much of your next down payment. That can change your options more than rates do.' },
-  { t: 'Your rate', d: 'A low rate is worth protecting, and so is your next chapter. I’ll run the numbers side by side with a lender so you can see the real trade-off.' },
-  { t: 'Your reason', d: 'More space, less upkeep, a new job, being closer to family. If the home no longer fits your life, waiting has a cost too.' },
-  { t: 'Your local market', d: 'San Clemente prices are up from a year ago and homes are selling close to asking. Buyers are still out there for the right home.' },
+  { t: 'How much equity you have', d: 'Owners who bought years ago often have enough built up to cover a big part of their next purchase, which opens up more choices than today’s rates suggest.' },
+  { t: 'The rate you have now', d: 'Giving up a low rate is a real cost. We’ll sit down with a lender and compare your monthly payment today against your next home, so the decision is based on numbers.' },
+  { t: 'Why you’re thinking of moving', d: 'Growing family, downsizing, a job change or wanting to be near loved ones. When a home stops fitting your life, staying put has its own price.' },
+  { t: 'What San Clemente buyers are doing', d: 'Prices here are higher than a year ago and homes are closing near their list price. Well-priced homes are still finding buyers.' },
 ];
 
 const objections = [
-  { q: 'Rates are high', a: 'Today’s buyers have already adjusted to rates near 7%. If you’re buying too, we’ll look at both sides of the math with a lender before you decide anything.' },
-  { q: 'Prices might go up', a: 'Maybe, but the home you buy next would likely rise too. Selling and buying in the same market keeps you even. Let’s look at your numbers.' },
-  { q: 'I don’t know what it’s worth', a: 'That’s the easiest one. I’ll walk your home and show you the recent sales behind a real number, free and with no obligation.' },
-  { q: 'My home needs work', a: 'This is where my renovation background helps. I’ll tell you honestly which fixes pay you back, which don’t, and when selling as-is makes more sense.' },
-  { q: 'I need to buy too', a: 'We’ll plan both together so you only move once, whether that’s a rent-back, a contingent offer or bridge financing through a lender.' },
-  { q: 'I’ll wait for spring', a: 'Spring brings more buyers, but also more competing listings. Fewer new homes come on in winter, so a well-priced home can stand out right now.' },
+  { q: 'Interest rates feel high', a: 'Today’s buyers have already adjusted to rates near 7%. If you’re buying too, we’ll look at both sides of the math with a lender before you decide anything.' },
+  { q: 'Prices could keep rising', a: 'Maybe, but the home you buy next would likely rise too. Selling and buying in the same market keeps you even. Let’s look at your numbers.' },
+  { q: 'Not sure what it’s worth', a: 'That’s the easiest one. I’ll walk your home and show you the recent sales behind a real number, free and with no obligation.' },
+  { q: 'It needs some updates', a: 'This is where my renovation background helps. I’ll tell you honestly which fixes pay you back, which don’t, and when selling as-is makes more sense.' },
+  { q: 'I have to buy next', a: 'We’ll plan both together so you only move once, whether that’s a rent-back, a contingent offer or bridge financing through a lender.' },
+  { q: 'Waiting until spring', a: 'Spring brings more buyers, but also more competing listings. Fewer new homes come on in winter, so a well-priced home can stand out right now.' },
 ];
 
 const faqs = [
@@ -74,10 +74,10 @@ const faqs = [
 ];
 
 const commitments = [
-  'You’ll work with me directly, from the first call to closing day.',
-  'You’ll get honest pricing, even when it isn’t the number you hoped for.',
+  'I’m your contact from the first conversation through closing.',
+  'I’ll tell you what the numbers really say, not just what’s nice to hear.',
   'You’ll get renovation know-how and trusted local vendors when you need them.',
-  'You’ll hear from me every week while you’re listed, and get a call back right away.',
+  'You’ll always know where things stand, and I’ll get back to you fast.',
 ];
 
 function goTalk(e) {
@@ -167,12 +167,12 @@ export default function SellerLanding() {
       <section id="talk" className="bg-[#12303d] text-[#fbf8f1] scroll-mt-[72px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid lg:grid-cols-[1.08fr_1fr] gap-x-14 gap-y-8 items-center">
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c9a96e]">Sell your home</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c9a96e]">San Clemente home sellers</p>
             <h1 className="mt-4 lp-serif text-[2.6rem] sm:text-6xl lg:text-[4.1rem] font-normal leading-[1.04] tracking-[-0.02em]">
               San Clemente&apos;s 5-Star Rated Listing Agent, Jacob Hazzard
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#d3dee2] max-w-xl">
-              Top dollar, on your timeline. Born and raised in San Clemente, Jacob leads your sale personally across South Orange County, with the reach of Luxre Realty behind him.
+              Get the most for your home, on a schedule that works for you. Born and raised in San Clemente, Jacob leads your sale personally across South Orange County, with the reach of Luxre Realty behind him.
             </p>
           </div>
           <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
@@ -209,13 +209,13 @@ export default function SellerLanding() {
       {/* Process */}
       <section id="process">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-tight max-w-3xl">You make the big decisions. I handle everything else.</h2>
+          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-tight max-w-3xl">You call the shots. I take care of the rest.</h2>
           <div className="mt-12 grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                 <Image src="/cordoba3.jpeg" alt="Ocean-view deck at 433 E Avenida Cordoba, San Clemente, sold by Jacob Hazzard" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <p className="absolute bottom-4 left-5 lp-serif text-sm uppercase tracking-[0.18em] text-white">What selling with Jacob feels like</p>
+                <p className="absolute bottom-4 left-5 lp-serif text-sm uppercase tracking-[0.18em] text-white">Sold by Jacob · 433 E Avenida Cordoba</p>
               </div>
               <blockquote className="mt-6 border-l-2 border-[#c9a96e] pl-5">
                 <p className="lp-serif italic text-xl leading-relaxed text-[#2c3538]">&ldquo;{processQuote.quote}&rdquo;</p>
@@ -248,14 +248,14 @@ export default function SellerLanding() {
             <Image src="/brand/headshot-square.jpg" alt="Jacob Hazzard, REALTOR® with Luxre Realty" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#a8874c]">Your point person</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#a8874c]">Who you&apos;ll work with</p>
             <h2 className="mt-3 lp-serif text-4xl sm:text-5xl font-light">Jacob Hazzard</h2>
             <p className="mt-2 text-[15px] text-[#1d5a70] font-semibold">REALTOR® · Luxre Realty · CA DRE #02222037</p>
             <p className="mt-5 text-[17px] leading-relaxed text-[#3f4a4d]">
               Born and raised in San Clemente, Jacob grew up in Forster Ranch and lives in the Pier Bowl today. He sets your pricing, negotiates every offer himself, and is the person you call with every question. His renovation experience means he can tell you what buyers will pay more for, and what they won&apos;t.
             </p>
             <div className="mt-7 rounded-lg bg-[#fbf8f1] border border-[#e4ddcc] p-6">
-              <p className="lp-serif text-2xl">My commitment to you</p>
+              <p className="lp-serif text-2xl">What you can count on</p>
               <ul className="mt-4 space-y-2.5">
                 {commitments.map((c) => (
                   <li key={c} className="flex items-start gap-2.5 text-[15px] text-[#2c3538]"><Check className="h-4 w-4 mt-1 shrink-0 text-[#a8874c]" aria-hidden="true" />{c}</li>
@@ -276,7 +276,7 @@ export default function SellerLanding() {
       {sales.length > 0 && (
         <section id="sold">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-            <h2 className="lp-serif text-4xl sm:text-5xl font-light">Recently sold by Jacob.</h2>
+            <h2 className="lp-serif text-4xl sm:text-5xl font-light">My latest listings and sales.</h2>
             <p className="mt-3 text-[15px] text-[#5b6466]">My newest listing, plus recent sales across Orange County and beyond, on the listing side and for buyers.</p>
             <SoldCarousel sales={sales} />
           </div>
@@ -288,7 +288,7 @@ export default function SellerLanding() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-12 items-start">
           <div>
             <h2 className="lp-serif text-4xl sm:text-5xl font-light">Is now the right time to sell?</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[#3f4a4d]">There&apos;s no perfect market, but there is a right time for you. These four things matter more than the headlines.</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#3f4a4d]">The market is only part of the answer. Your own situation usually matters more, so start with these four questions.</p>
             <ol className="mt-8 divide-y divide-[#d6cfbd] border-y border-[#d6cfbd]">
               {factors.map((f, i) => (
                 <li key={f.t} className="flex gap-5 py-5">
@@ -303,8 +303,8 @@ export default function SellerLanding() {
           </div>
           <div>
             <div className="rounded-lg bg-[#fbf8f1] p-6 sm:p-7 shadow-[0_25px_50px_-25px_rgba(0,0,0,0.3)]">
-              <p className="lp-serif text-2xl">What&apos;s holding you back?</p>
-              <p className="mt-1 text-sm text-[#5b6466]">Tap anything that sounds like you for Jacob&apos;s honest take.</p>
+              <p className="lp-serif text-2xl">What&apos;s making you hesitate?</p>
+              <p className="mt-1 text-sm text-[#5b6466]">Tap one to see how I&apos;d look at it.</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {objections.map((o, i) => (
                   <button key={o.q} type="button" onClick={() => setObj(i)} aria-pressed={obj === i}
@@ -312,9 +312,9 @@ export default function SellerLanding() {
                 ))}
               </div>
               <div className="mt-5 rounded-md bg-[#f5f1e7] p-4 min-h-[5.5rem] text-[15px] leading-relaxed text-[#2c3538]" aria-live="polite">
-                {obj < 0 ? <span className="text-[#8a8f8c]">Pick one above to see Jacob&apos;s answer.</span> : objections[obj].a}
+                {obj < 0 ? <span className="text-[#8a8f8c]">Tap a reason above.</span> : objections[obj].a}
               </div>
-              <a href="#talk" onClick={goTalk} className={`${btnDark} mt-5 w-full`}>Talk it through with Jacob →</a>
+              <a href="#talk" onClick={goTalk} className={`${btnDark} mt-5 w-full`}>Ask Jacob about your situation →</a>
             </div>
             <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 rounded-lg bg-[#fbf8f1] divide-x divide-[#e4ddcc] border border-[#e4ddcc]">
               {MARKET.stats.map((m) => (
@@ -337,8 +337,8 @@ export default function SellerLanding() {
               <Image src="/listings/29162-bobolink-dr.jpg" alt="29162 Bobolink Dr, Laguna Niguel, purchased with Jacob Hazzard" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="p-7 sm:p-10">
-              <h2 className="lp-serif text-3xl sm:text-4xl font-light">Buying your next home too? Move once.</h2>
-              <p className="mt-4 text-[16px] leading-relaxed text-[#3f4a4d]">I plan your sale and your purchase together, so both timelines line up and you&apos;re never stuck between homes.</p>
+              <h2 className="lp-serif text-3xl sm:text-4xl font-light">Selling and buying? Let&apos;s line them up.</h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-[#3f4a4d]">I plan your sale and your purchase together, so you aren&apos;t left without a place to live or paying for two homes.</p>
               <blockquote className="mt-5 border-l-2 border-[#c9a96e] pl-4">
                 <p className="lp-serif italic text-[17px] leading-relaxed text-[#2c3538]">&ldquo;{moveQuote.quote}&rdquo;</p>
                 <footer className="mt-1.5 text-sm text-[#8a8f8c]">{moveQuote.name} · {moveQuote.role}</footer>
@@ -373,8 +373,8 @@ export default function SellerLanding() {
       {/* Closing */}
       <section id="contact" className="bg-[#1d4a5c] text-[#f5f1e7]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
-          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-tight">Thinking about selling? Let&apos;s talk it through.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-[#d3dee2] max-w-2xl mx-auto">Tell me about your home and your timing. You&apos;ll get an honest read on value and a clear next step, whether that&apos;s now or next year.</p>
+          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-tight">Curious what your home could sell for?</h2>
+          <p className="mt-5 text-lg leading-relaxed text-[#d3dee2] max-w-2xl mx-auto">Share a little about your home and your plans. I&apos;ll give you an honest number and a simple plan, whether you&apos;re ready now or a year from now.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href={TEL} className="inline-flex items-center gap-2 rounded-md bg-[#f5f1e7] text-[#12303d] px-5 py-3.5 font-semibold hover:bg-white transition">{dot}Call Jacob · {PHONE}</a>
             <a href="#talk" onClick={goTalk} className="inline-flex items-center rounded-md border border-[#f5f1e7]/60 px-5 py-3.5 font-semibold hover:bg-white/10 transition">Talk to Jacob</a>
