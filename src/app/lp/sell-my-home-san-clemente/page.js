@@ -2,8 +2,8 @@ import SellerLanding from './sellerLanding';
 
 // Paid-ad landing page (Facebook / Instagram) for San Clemente home sellers.
 // Kept out of search results and the sitemap so it doesn't compete with /sell.
-const TITLE = 'What Is Your San Clemente Home Worth? | Jacob Hazzard, Luxre Realty';
-const DESC = 'Get a free, no-obligation home valuation from San Clemente-born REALTOR® Jacob Hazzard of Luxre Realty, based on real CRMLS sales and a walk-through of your home.';
+const TITLE = 'Sell Your Home | San Clemente\u2019s 5-Star Rated Listing Agent, Jacob Hazzard';
+const DESC = 'Talk to Jacob Hazzard about selling: 5.0 stars on Google, 1M+ social views a month and Zillow Showcase listings. San Clemente-born REALTOR® with Luxre Realty.';
 
 export const metadata = {
   title: { absolute: TITLE },
