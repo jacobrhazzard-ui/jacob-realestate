@@ -2,6 +2,9 @@
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CaPyILGdFWCxEBM/review';
 export const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=12781239509503242915';
 
+// Google Business Profile rating as shown on Google Maps (checked Dec 4, 2026). Update when new reviews come in.
+export const GOOGLE_RATING = { rating: '5.0', count: 4 };
+
 // Real client reviews only, in the client's own words. Add new ones at the top.
 export const reviews = [
   {

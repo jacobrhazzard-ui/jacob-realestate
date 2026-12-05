@@ -4,10 +4,12 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
-import { Phone, MessageSquare, Check, ArrowRight, ChevronDown, Camera, Film, LayoutGrid, Megaphone, LineChart, Hammer, Handshake, KeyRound, Home } from 'lucide-react';
+import { Phone, MessageSquare, Check, ArrowRight, ChevronDown, Camera, Megaphone, Building2, LineChart, Hammer, Handshake, KeyRound, Home } from 'lucide-react';
 import SellerForm from './sellerForm';
-import SocialReels, { INSTAGRAM } from './socialReels';
-import ReviewQuote from '../../reviewQuote';
+import SocialReels, { SOCIAL, followersLabel } from './socialReels';
+import ZillowShowcase from './zillowShowcase';
+import ReviewWall, { RatingBadge } from './reviewWall';
+import { GOOGLE_RATING } from '../../reviews';
 import SalesCarousel from '../../home/salesCarousel';
 import { getHomepageSales } from '../../listingsData';
 
@@ -48,9 +50,8 @@ const steps = [
 
 const marketing = [
   { icon: Camera, title: 'Professional photography', text: 'Architectural, drone and twilight photos that make buyers stop scrolling.' },
-  { icon: Film, title: 'Video & home-tour reels', text: 'My home tours reach nearly 10,000 followers on Instagram, Facebook and TikTok, and often bring in hundreds of messages.' },
-  { icon: LayoutGrid, title: 'Zillow Showcase', text: 'Zillow\'s premium listing format, with larger photos, an interactive floor plan and a virtual tour.' },
-  { icon: Megaphone, title: 'Everywhere buyers look', text: 'The MLS and its syndication to Zillow, Realtor.com, Homes.com and more, plus the Luxre Realty network.' },
+  { icon: Megaphone, title: 'Everywhere buyers look', text: 'The MLS and its syndication to Zillow, Realtor.com, Homes.com and more.' },
+  { icon: Building2, title: 'The Luxre Realty network', text: 'A brokerage with $2B+ in total sales volume and offices in San Clemente and Huntington Beach.' },
 ];
 
 const objections = [
@@ -140,6 +141,7 @@ export default function SellerLanding() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/55 lg:to-black/30" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-14 sm:pt-28 lg:pt-36 lg:pb-24 grid lg:grid-cols-[1.1fr_1fr] gap-10 gap-8 lg:gap-16 items-center">
           <div className="text-white">
+            <div className="mb-4"><RatingBadge light /></div>
             <Eyebrow light>San Clemente home sellers</Eyebrow>
             <h1 className="f1 text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.05] tracking-tight">
               What&apos;s your home really worth in <span className="italic font-normal">today&apos;s</span> market?
@@ -167,10 +169,10 @@ export default function SellerLanding() {
       <section className="bg-[#14181c] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { v: 'Born & raised', l: 'In San Clemente' },
-            { v: INSTAGRAM.followers, l: 'Instagram followers' },
-            { v: 'Zillow Showcase', l: 'Premium listing exposure' },
-            { v: '$2B+', l: 'Luxre Realty sales volume' },
+            { v: `${GOOGLE_RATING.rating} ★`, l: `${GOOGLE_RATING.count} Google reviews` },
+            { v: SOCIAL.monthlyViews, l: 'Social views a month' },
+            { v: followersLabel, l: 'Social followers' },
+            { v: 'Zillow Showcase', l: 'Premium listing agent' },
           ].map((s) => (
             <div key={s.l}>
               <p className="f1 text-xl sm:text-2xl font-light">{s.v}</p>
@@ -179,24 +181,6 @@ export default function SellerLanding() {
           ))}
         </div>
       </section>
-
-      {/* Recent sales */}
-      {sales.length > 0 && (
-        <section className="py-16 sm:py-20 md:px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="px-4 sm:px-6 md:px-0 mb-2">
-              <Eyebrow>Recent results</Eyebrow>
-              <h2 className="f1 text-3xl sm:text-4xl font-light">Homes I&apos;ve sold and helped buy</h2>
-            </div>
-            <SalesCarousel sales={sales} />
-            <div className="px-4 sm:px-6 md:px-0 mt-8">
-              <a href="#get-value" onClick={scrollToForm} className="inline-flex items-center gap-2 border-b border-gray-900 pb-1 uppercase tracking-[0.15em] text-sm">Want yours to be next? <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <ReviewQuote />
 
       {/* Process */}
       <section className="py-16 sm:py-24 px-4 sm:px-6">
@@ -220,8 +204,12 @@ export default function SellerLanding() {
         </div>
       </section>
 
+      <SocialReels onCta={scrollToForm} />
+
+      <ZillowShowcase onCta={scrollToForm} />
+
       {/* Marketing */}
-      <section className="bg-[#f5f3ee] py-16 sm:py-24 px-4 sm:px-6">
+      <section className="bg-white py-16 sm:py-24 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-12 items-center">
           <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:max-w-none overflow-hidden">
             <Image src="/cordoba4.jpeg" alt="433 E Avenida Cordoba, San Clemente, sold by Jacob Hazzard" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
@@ -229,8 +217,8 @@ export default function SellerLanding() {
           </div>
           <div>
             <Eyebrow>Marketing</Eyebrow>
-            <h2 className="f1 text-3xl sm:text-4xl font-light leading-tight">Built to get your home seen by the right buyers</h2>
-            <div className="mt-10 grid sm:grid-cols-2 gap-8">
+            <h2 className="f1 text-3xl sm:text-4xl font-light leading-tight">Plus the essentials, done right</h2>
+            <div className="mt-10 grid gap-8">
               {marketing.map((m) => (
                 <div key={m.title}>
                   <m.icon className="h-6 w-6 mb-3 text-gray-900" aria-hidden="true" />
@@ -243,7 +231,50 @@ export default function SellerLanding() {
         </div>
       </section>
 
-      <SocialReels onCta={scrollToForm} />
+      {/* About Jacob */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-10 md:gap-16 items-center">
+          <div className="relative aspect-square w-full max-w-sm mx-auto md:max-w-none overflow-hidden bg-gray-100">
+            <Image src="/brand/headshot-square.jpg" alt="Jacob Hazzard, REALTOR® with Luxre Realty" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
+          </div>
+          <div>
+            <Eyebrow>Meet your agent</Eyebrow>
+            <h2 className="f1 text-3xl sm:text-4xl font-light leading-tight">Hi, I&apos;m Jacob.</h2>
+            <div className="mt-5 space-y-4 text-gray-700 leading-relaxed">
+              <p>I was born and raised in San Clemente. I grew up in Forster Ranch, and today my wife and I live in the Pier Bowl. When I price your home, I&apos;m not guessing about the neighborhood. I know it.</p>
+              <p>I&apos;m a full-service REALTOR® with Luxre Realty, right on Avenida Del Mar. My renovation experience means I can walk your home and tell you honestly what buyers will pay more for, and what they won&apos;t.</p>
+              <p>I&apos;m also an Eagle Scout, and I still believe in doing what you said you&apos;d do. You&apos;ll always know where things stand.</p>
+            </div>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-3">
+              {['Direct access to me, start to finish', 'Honest pricing backed by data', 'A weekly update while you\'re listed', 'Trusted local vendors when you need them'].map((t) => (
+                <li key={t} className="flex items-start gap-2 text-[15px]"><Check className="h-4 w-4 mt-1 shrink-0" aria-hidden="true" />{t}</li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={TEL} className="inline-flex items-center gap-2 bg-gray-900 text-white px-6 py-3.5 text-sm uppercase tracking-[0.15em] hover:bg-gray-700 transition"><Phone className="h-4 w-4" aria-hidden="true" />Call</a>
+              <a href={SMS} className="inline-flex items-center gap-2 border border-gray-900 px-6 py-3.5 text-sm uppercase tracking-[0.15em] hover:bg-gray-100 transition"><MessageSquare className="h-4 w-4" aria-hidden="true" />Text</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ReviewWall />
+
+      {/* Recent sales */}
+      {sales.length > 0 && (
+        <section className="py-16 sm:py-20 md:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="px-4 sm:px-6 md:px-0 mb-2">
+              <Eyebrow>Recent results</Eyebrow>
+              <h2 className="f1 text-3xl sm:text-4xl font-light">Homes I&apos;ve sold and helped buy</h2>
+            </div>
+            <SalesCarousel sales={sales} />
+            <div className="px-4 sm:px-6 md:px-0 mt-8">
+              <a href="#get-value" onClick={scrollToForm} className="inline-flex items-center gap-2 border-b border-gray-900 pb-1 uppercase tracking-[0.15em] text-sm">Want yours to be next? <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Market snapshot */}
       <section className="py-16 sm:py-24 px-4 sm:px-6">
@@ -286,33 +317,6 @@ export default function SellerLanding() {
                 <p className="text-white/80 leading-relaxed text-lg">{objections[obj].a}</p>
               </div>
               <a href="#get-value" onClick={scrollToForm} className="mt-8 inline-flex items-center gap-2 self-start border-b border-white pb-1 uppercase tracking-[0.15em] text-sm">Start with your home value <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Jacob */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-10 md:gap-16 items-center">
-          <div className="relative aspect-square w-full max-w-sm mx-auto md:max-w-none overflow-hidden bg-gray-100">
-            <Image src="/brand/headshot-square.jpg" alt="Jacob Hazzard, REALTOR® with Luxre Realty" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
-          </div>
-          <div>
-            <Eyebrow>Meet your agent</Eyebrow>
-            <h2 className="f1 text-3xl sm:text-4xl font-light leading-tight">Hi, I&apos;m Jacob.</h2>
-            <div className="mt-5 space-y-4 text-gray-700 leading-relaxed">
-              <p>I was born and raised in San Clemente. I grew up in Forster Ranch, and today my wife and I live in the Pier Bowl. When I price your home, I&apos;m not guessing about the neighborhood. I know it.</p>
-              <p>I&apos;m a full-service REALTOR® with Luxre Realty, right on Avenida Del Mar. My renovation experience means I can walk your home and tell you honestly what buyers will pay more for, and what they won&apos;t.</p>
-              <p>I&apos;m also an Eagle Scout, and I still believe in doing what you said you&apos;d do. You&apos;ll always know where things stand.</p>
-            </div>
-            <ul className="mt-6 grid sm:grid-cols-2 gap-3">
-              {['Direct access to me, start to finish', 'Honest pricing backed by data', 'A weekly update while you\'re listed', 'Trusted local vendors when you need them'].map((t) => (
-                <li key={t} className="flex items-start gap-2 text-[15px]"><Check className="h-4 w-4 mt-1 shrink-0" aria-hidden="true" />{t}</li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={TEL} className="inline-flex items-center gap-2 bg-gray-900 text-white px-6 py-3.5 text-sm uppercase tracking-[0.15em] hover:bg-gray-700 transition"><Phone className="h-4 w-4" aria-hidden="true" />Call</a>
-              <a href={SMS} className="inline-flex items-center gap-2 border border-gray-900 px-6 py-3.5 text-sm uppercase tracking-[0.15em] hover:bg-gray-100 transition"><MessageSquare className="h-4 w-4" aria-hidden="true" />Text</a>
             </div>
           </div>
         </div>
