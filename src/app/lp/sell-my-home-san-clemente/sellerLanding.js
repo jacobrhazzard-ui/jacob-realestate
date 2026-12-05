@@ -105,7 +105,7 @@ function SoldCarousel({ sales }) {
             <div className="relative h-48 bg-[#e4ddcc]">
               {s.image && <Image src={s.image} alt={`${s.address}, ${s.city}`} fill sizes="300px" className="object-cover" />}
               <div className="absolute top-3 left-3 flex gap-1.5">
-                <span className="rounded bg-[#12303d] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f5f1e7]">{s.side.includes('Buyer') ? 'Represented buyer' : 'Sold by Jacob'}</span>
+                <span className={`rounded px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${s.comingSoon ? 'bg-[#e8462e] text-white' : 'bg-[#12303d] text-[#f5f1e7]'}`}>{s.comingSoon ? 'Coming soon' : s.side.includes('Buyer') ? 'Represented buyer' : 'Sold by Jacob'}</span>
                 {SALE_NOTES[s.address] && <span className="rounded bg-[#c9a96e] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12303d]">Over asking</span>}
               </div>
             </div>
@@ -113,8 +113,8 @@ function SoldCarousel({ sales }) {
               <p className="lp-serif text-xl">{s.address}</p>
               <p className="mt-0.5 text-[12px] uppercase tracking-[0.14em] text-[#8a8f8c]">{s.city}</p>
               <p className="mt-1 text-[12px] uppercase tracking-[0.1em] text-[#8a8f8c]">{[s.beds && `${s.beds} bd`, s.baths && `${s.baths} ba`, s.sqft && `${s.sqft.toLocaleString('en-US')} sf`].filter(Boolean).join(' / ')}</p>
-              <p className="mt-3 lp-serif text-2xl text-[#12303d]">Sold at {s.price}</p>
-              <p className="text-sm text-[#5b6466]">{[SALE_NOTES[s.address], s.when && `Sold ${s.when}`].filter(Boolean).join(' · ')}</p>
+              <p className="mt-3 lp-serif text-2xl text-[#12303d]">{s.comingSoon ? `Listed at ${s.price}` : `Sold at ${s.price}`}</p>
+              <p className="text-sm text-[#5b6466]">{s.comingSoon ? `Coming soon ${s.comingSoon} · Original 1928 Ole Hanson` : [SALE_NOTES[s.address], s.when && `Sold ${s.when}`].filter(Boolean).join(' · ')}</p>
             </div>
           </article>
         ))}
@@ -133,7 +133,10 @@ function SoldCarousel({ sales }) {
 export default function SellerLanding() {
   const [obj, setObj] = useState(-1);
   const [openFaq, setOpenFaq] = useState(0);
-  const sales = getHomepageSales();
+  const sales = [
+    { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, sqft: 1747, price: '$2,800,000', image: '/listings/154-avenida-miramar.jpg', side: 'Coming Soon', comingSoon: '12/09' },
+    ...getHomepageSales(),
+  ];
   const processQuote = reviews.find((r) => r.name === 'Joe Rowland') || reviews[0];
   const moveQuote = reviews.find((r) => r.name === 'Louise Crawford') || reviews[0];
 
@@ -274,7 +277,7 @@ export default function SellerLanding() {
         <section id="sold">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
             <h2 className="lp-serif text-4xl sm:text-5xl font-light">Recently sold by Jacob.</h2>
-            <p className="mt-3 text-[15px] text-[#5b6466]">Recent sales across Orange County and beyond, on the listing side and for buyers.</p>
+            <p className="mt-3 text-[15px] text-[#5b6466]">My newest listing, plus recent sales across Orange County and beyond, on the listing side and for buyers.</p>
             <SoldCarousel sales={sales} />
           </div>
         </section>
@@ -331,7 +334,7 @@ export default function SellerLanding() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="grid md:grid-cols-2 rounded-lg overflow-hidden bg-[#fbf8f1]">
             <div className="relative min-h-[260px]">
-              <Image src="/listings/604-calle-juarez.jpg" alt="604 Calle Juarez, San Clemente" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              <Image src="/listings/29162-bobolink-dr.jpg" alt="29162 Bobolink Dr, Laguna Niguel, purchased with Jacob Hazzard" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="p-7 sm:p-10">
               <h2 className="lp-serif text-3xl sm:text-4xl font-light">Buying your next home too? Move once.</h2>

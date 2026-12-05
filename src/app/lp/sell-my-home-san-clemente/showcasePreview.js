@@ -2,13 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Pause, Play, Images, LayoutGrid, Rotate3d, Heart, Share2 } from 'lucide-react';
+import { Play, X, Images, LayoutGrid, Rotate3d, Heart, Share2 } from 'lucide-react';
 
 // Showcase-style listing preview for 154 Avenida Miramar (Jacob's listing,
 // coming soon 12/09). Jacob's Showcase isn't live yet, so this is a replica of
 // the format, labeled as a preview. Photos: listing photo + stills from Jacob's
 // own reel of the home. When the real Showcase page is live, swap this for a
 // screen recording of it.
+// Video tour of 154 Avenida Miramar by ARCOA (unlisted on Vimeo, 2:04).
+const VIMEO = { id: '1252847069', h: '7dbb6baad2' };
+const loopSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&background=1&dnt=1`;
+const fullSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&autoplay=1&dnt=1`;
+
 const photos = [
   { src: '/listings/154-avenida-miramar.jpg', alt: 'Front of 154 Avenida Miramar' },
   { src: '/listings/miramar/miramar-2.jpg', alt: 'Kitchen with hand-painted tile' },
@@ -20,18 +25,23 @@ const photos = [
 
 export default function ShowcasePreview() {
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [full, setFull] = useState(false);
+  const [still, setStill] = useState(false);
 
+  // Side photos rotate; the main pane plays the video tour (muted loop).
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setStill(true); return; }
+    const t = setInterval(() => setI((n) => (n + 1) % photos.length), 3000);
+    return () => clearInterval(t);
   }, []);
   useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => setI((n) => (n + 1) % photos.length), 2800);
-    return () => clearInterval(t);
-  }, [playing]);
+    if (!full) return;
+    const onKey = (e) => e.key === 'Escape' && setFull(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [full]);
 
-  const side = [photos[(i + 1) % photos.length], photos[(i + 2) % photos.length]];
+  const side = [photos[i % photos.length], photos[(i + 1) % photos.length]];
 
   return (
     <figure>
@@ -45,9 +55,10 @@ export default function ShowcasePreview() {
         {/* Gallery */}
         <div className="relative grid grid-cols-3 gap-1 h-56 sm:h-64 bg-[#f1f1f4]">
           <div className="relative col-span-3 sm:col-span-2 overflow-hidden">
-            {photos.map((p, n) => (
-              <Image key={p.src} src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 400px, 100vw" className={`object-cover transition-opacity duration-700 ${n === i ? 'opacity-100' : 'opacity-0'}`} priority={n === 0} />
-            ))}
+            <Image src={photos[0].src} alt={photos[0].alt} fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
+            {!still && (
+              <iframe src={loopSrc} title="154 Avenida Miramar video tour (muted preview)" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" className="pointer-events-none absolute inset-0 h-full w-full scale-[1.15] border-0" />
+            )}
             <span className="absolute top-3 left-3 rounded bg-[#e8462e] px-2 py-0.5 text-[11px] font-bold text-white">Showcase</span>
             <span className="absolute top-3 left-[86px] rounded bg-white/95 px-2 py-0.5 text-[11px] font-semibold"><span className="text-[#e8462e]">●</span> Coming soon 12/09</span>
             <div className="absolute top-3 right-3 flex gap-1.5">
@@ -63,7 +74,7 @@ export default function ShowcasePreview() {
           <div className="hidden sm:grid grid-rows-2 gap-1">
             {side.map((p) => (
               <div key={p.src} className="relative overflow-hidden">
-                <Image src={p.src} alt="" fill sizes="200px" className="object-cover" />
+                <Image src={p.src} alt="" fill sizes="200px" className="object-cover transition-opacity duration-500" />
               </div>
             ))}
           </div>
@@ -91,22 +102,25 @@ export default function ShowcasePreview() {
           </div>
         </div>
 
-        {/* Player bar (like a screen recording) */}
-        <div className="flex items-center gap-3 bg-[#1d1d24] px-3 py-2 text-white text-[12px]">
-          <button type="button" onClick={() => setPlaying((p) => !p)} className="inline-flex items-center gap-1.5 font-semibold" aria-label={playing ? 'Pause photo slideshow' : 'Play photo slideshow'}>
-            {playing ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}{playing ? 'Pause' : 'Play'}
+        {/* Player bar */}
+        <div className="flex items-center gap-3 bg-[#1d1d24] px-3 py-2.5 text-white text-[13px]">
+          <button type="button" onClick={() => setFull(true)} className="inline-flex items-center gap-2 rounded bg-white text-[#1d1d24] px-3 py-1.5 font-bold hover:bg-[#f5f1e7] transition">
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />Watch the full video tour
           </button>
-          <div className="flex-1 flex gap-1" aria-hidden="true">
-            {photos.map((p, n) => (
-              <button key={p.src} type="button" tabIndex={-1} onClick={() => setI(n)} className={`h-1 flex-1 rounded-full ${n <= i ? 'bg-[#c9a96e]' : 'bg-white/25'}`} />
-            ))}
-          </div>
-          <span className="text-white/60 tabular-nums">{i + 1}/{photos.length}</span>
+          <span className="text-white/60">2:04 · with sound</span>
         </div>
       </div>
       <figcaption className="mt-3 text-[12px] leading-relaxed text-[#6b7275]">
-        Preview of a Showcase-style listing, shown with my upcoming listing at 154 Avenida Miramar. Illustration only; the live Showcase page on Zillow may look different.
+        Preview of a Showcase-style listing, shown with my upcoming listing at 154 Avenida Miramar. Illustration only; the live Showcase page on Zillow may look different. Video tour by ARCOA.
       </figcaption>
+      {full && (
+        <div role="dialog" aria-modal="true" aria-label="154 Avenida Miramar video tour" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4" onClick={() => setFull(false)}>
+          <div className="relative w-full max-w-4xl aspect-video" onClick={(e) => e.stopPropagation()}>
+            <iframe src={fullSrc} title="154 Avenida Miramar video tour" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full border-0 rounded" />
+            <button type="button" onClick={() => setFull(false)} aria-label="Close video" className="absolute -top-11 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#1d1d24]"><X className="h-5 w-5" /></button>
+          </div>
+        </div>
+      )}
     </figure>
   );
 }
