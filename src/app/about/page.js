@@ -120,12 +120,28 @@ export default function About() {
                                 A Personal Note
                             </p>
                             <h2 className="text-4xl md:text-5xl font-semibold text-white mb-6 f1">
-                                More Than Just Real Estate
+                                Born Here. Built Here. Sold Here.
                             </h2>
-                            <p className="text-lg md:text-md text-gray-300 font-light f2 leading-relaxed">
-                                Jacob Hazzard is a lifelong San Clemente resident who brings a deep personal connection to Orange County and a client-first approach to every real estate transaction. As an Eagle Scout and a graduate of Westmont College with a degree in Economics and Business, Jacob&apos;s foundation is built on trust, discipline, and service—values that show up in every detail of his work.
-                            </p>
-                            <br></br>
+                            <div className="space-y-5 text-base md:text-lg text-gray-300 font-light f2 leading-relaxed">
+                                <p>
+                                    I&apos;m Jacob Hazzard, a REALTOR® with Luxre Realty and a San Clemente native. I grew up in Forster Ranch, live in the Pier Bowl, and know these neighborhoods the way only a local can: how each street lives, what sets each pocket of town apart, and what a home is truly worth beyond the numbers.
+                                </p>
+                                <p>
+                                    I earned my bachelor&apos;s degree in business and economics from Westmont College and the rank of Eagle Scout. Both shaped how I work: prepared, disciplined and accountable to the people I represent. I&apos;m backed by Luxre Realty, a brokerage serving Orange County since 2011 with more than $2 billion in sales.
+                                </p>
+                                <p>
+                                    Whether you&apos;re buying your first home, growing an investment portfolio, downsizing or relocating to the coast, you&apos;ll have an agent who is honest, thoughtful and fully in your corner from the first conversation through closing day. My clients&apos; 5-star Google reviews speak to that.
+                                </p>
+                                <p>
+                                    For sellers, I&apos;m a Zillow Showcase agent, which puts your home in a select group: fewer than 1% of homes on Zillow get Showcase treatment. According to Zillow&apos;s data, Showcase listings draw about 75% more views, saves and shares and sell for 2% more on average than similar homes without it. I pair that with a launch plan built around your goals, pricing grounded in real data and local insight, and my own audience: my social media following of 19,000+ draws more than 1 million views a month, so thousands of buyers see my clients&apos; homes through video tours.
+                                </p>
+                                <p>
+                                    For buyers, I give straight answers and the local knowledge to make a confident decision, plus access to off-market and coming-soon homes through my local network, often before they&apos;re ever listed publicly.
+                                </p>
+                                <p>
+                                    Let&apos;s talk about your next move. Call or text me anytime at <a href="tel:+19492919395" className="underline underline-offset-4 hover:text-white">(949) 291-9395</a>.
+                                </p>
+                            </div>
 
                         </div>
                         {/* Image on the Right */}
