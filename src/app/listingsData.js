@@ -3,6 +3,7 @@
 //
 // date: "YYYY-MM" (month precision). Leave out fields that aren't known.
 // image: optional path in /public — cards show a placeholder when it's missing.
+// video: optional Vimeo tour { id, h } from the share link vimeo.com/<id>/<h>.
 
 export const listingSections = [
   {
@@ -10,7 +11,7 @@ export const listingSections = [
     eyebrow: 'Now Available',
     title: 'Active & Coming Soon',
     listings: [
-      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, price: '$2,800,000', status: 'Coming Soon', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, image: '/listings/154-avenida-miramar.jpg' },
+      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, sqft: 1747, price: '$2,800,000', video: { id: '1252847069', h: '7dbb6baad2' }, status: 'Coming Soon', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, image: '/listings/154-avenida-miramar.jpg' },
     ],
   },
   {

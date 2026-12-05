@@ -8,6 +8,7 @@ import Reveal from './reveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from './footer';
+import ListingVideo from './listingVideo';
 import { getHomepageSales, listingSections } from './listingsData';
 import { getPublishedPosts, formatDate } from './blog/posts';
 
@@ -108,8 +109,12 @@ export default function Home() {
         {comingSoon.map((l) => (
           <section key={l.address} id="coming-soon" className="grid lg:grid-cols-2 bg-[#123a5a] text-white">
             <div className="relative h-[46vh] sm:h-[56vh] lg:h-auto lg:min-h-[560px]">
-              <Image src={l.image} alt={`${l.address}, ${l.city}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-              <span className="absolute top-5 left-5 bg-white text-[#123a5a] f2 text-[11px] uppercase tracking-[0.25em] font-semibold px-3 py-1.5">{l.status}</span>
+              {l.video ? (
+                <ListingVideo vimeo={l.video} image={l.image} alt={`${l.address}, ${l.city}`} sizes="(min-width: 1024px) 50vw, 100vw" />
+              ) : (
+                <Image src={l.image} alt={`${l.address}, ${l.city}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              )}
+              <span className="absolute z-10 top-5 left-5 bg-white text-[#123a5a] f2 text-[11px] uppercase tracking-[0.25em] font-semibold px-3 py-1.5">{l.status}</span>
             </div>
             <div className="flex items-center px-6 py-16 md:px-16 lg:px-20">
               <Reveal className="max-w-lg">

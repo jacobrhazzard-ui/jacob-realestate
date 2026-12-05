@@ -29,7 +29,7 @@ function PlaceholderImage() {
 }
 
 export default function ListingCard({ listing }) {
-  const { address, city, beds, baths, sqft, price, date, status, note, image, cta } = listing;
+  const { address, city, beds, baths, sqft, price, date, status, note, image, cta, video } = listing;
   const specs = [
     formatBeds(beds),
     baths !== undefined && `${baths} ba`,
@@ -63,6 +63,11 @@ export default function ListingCard({ listing }) {
           <p className="mt-4 text-sm text-gray-600 f2">{specs.join(' · ')}</p>
         )}
         {note && <p className="mt-2 text-sm italic text-[#8a7350] f2">{note}</p>}
+        {video && (
+          <a href={`https://vimeo.com/${video.id}/${video.h}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#123a5a] f2 underline underline-offset-4">
+            ▶ Watch the video tour
+          </a>
+        )}
 
         <div className="flex-1 min-h-6" />
         <div className="pt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-t border-gray-200">
