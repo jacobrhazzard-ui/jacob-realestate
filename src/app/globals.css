@@ -65,3 +65,6 @@ html, body { overflow-x: clip; }
 /* Seller ad landing page (/lp/...): serif headings + clean sans body */
 .lp-serif { font-family: var(--font-lp-serif), Georgia, 'Times New Roman', serif; }
 .lp-sans { font-family: var(--font-lp-sans), system-ui, -apple-system, 'Segoe UI', sans-serif; }
+@keyframes lp-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.lp-ticker { animation: lp-ticker 55s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .lp-ticker { animation: none; } }

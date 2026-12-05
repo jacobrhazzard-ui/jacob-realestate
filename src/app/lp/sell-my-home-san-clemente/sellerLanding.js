@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import SellerForm from './sellerForm';
-import SocialReels, { SOCIAL, followersLabel } from './socialReels';
+import SocialReels, { SOCIAL } from './socialReels';
 import ZillowShowcase from './zillowShowcase';
 import ReviewWall, { Stars } from './reviewWall';
 import { reviews, GOOGLE_RATING } from '../../reviews';
@@ -184,18 +184,18 @@ export default function SellerLanding() {
             <div className="mt-8 pt-7 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-5">
               <div>
                 <p className="lp-serif text-3xl">{GOOGLE_RATING.rating} <Stars className="text-sm align-middle" /></p>
-                <p className="text-[12px] text-[#b8c7cc]">{GOOGLE_RATING.count} Google reviews</p>
+                <p className="text-[12px] text-[#b8c7cc]">Perfect Google rating</p>
               </div>
               <div>
                 <p className="lp-serif text-3xl">{SOCIAL.monthlyViews}</p>
                 <p className="text-[12px] text-[#b8c7cc]">Social views a month</p>
               </div>
               <div>
-                <p className="lp-serif text-3xl">{followersLabel}</p>
-                <p className="text-[12px] text-[#b8c7cc]">Social followers</p>
+                <p className="lp-serif text-3xl">$2B+</p>
+                <p className="text-[12px] text-[#b8c7cc]">Sold by Luxre Realty</p>
               </div>
               <div>
-                <p className="lp-serif text-3xl">Native</p>
+                <p className="lp-serif text-3xl">Local expert</p>
                 <p className="text-[12px] text-[#b8c7cc]">Born &amp; raised in San Clemente</p>
               </div>
             </div>

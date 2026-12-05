@@ -15,7 +15,7 @@ export default function ReviewWall() {
             <span className="lp-serif text-5xl font-light leading-none text-[#12303d]">{GOOGLE_RATING.rating}</span>
             <span className="pb-0.5">
               <Stars className="block text-lg leading-none" />
-              <span className="text-[13px] text-[#5b6466]">{GOOGLE_RATING.count} Google reviews</span>
+              <span className="text-[13px] text-[#5b6466]">Rated on Google</span>
             </span>
           </a>
         </div>

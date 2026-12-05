@@ -1,4 +1,5 @@
-import { Check, Search, Mail, Images, LayoutGrid, MapPin, UserRound } from 'lucide-react';
+import { Check } from 'lucide-react';
+import ShowcasePreview from './showcasePreview';
 
 // Zillow Showcase section. Every figure is Zillow's own published number, from
 // https://grow.zillow.com/showcase/showcase-facts-seller (read Dec 4, 2026).
@@ -11,43 +12,14 @@ const results = [
   { v: '+91%', l: 'more shares' },
 ];
 
-const gets = [
-  { icon: Search, t: 'Priority placement', d: 'Shown higher in Zillow search results and in shoppers’ personalized results.' },
-  { icon: MapPin, t: 'Map standout', d: 'A Showcase tag on the map and in search, so your home catches the eye.' },
-  { icon: Images, t: 'Premium layout', d: 'A full-screen design with scrolling, high-resolution photos.' },
-  { icon: LayoutGrid, t: 'Floor plan & tour', d: 'An interactive floor plan and virtual tour buyers can explore.' },
-  { icon: Mail, t: 'Emailed to buyers', d: 'Dedicated emails to Zillow shoppers whose searches match your home.' },
-  { icon: UserRound, t: 'Buyers reach me', d: 'My name and contact info featured right on your listing.' },
-];
 
 export default function ZillowShowcase() {
   return (
     <section id="zillow" className="bg-[#ede7d9] text-[#1e2a2e]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-12 items-start">
-        {/* Left: what a Showcase listing includes */}
-        <div className="rounded-lg bg-[#fbf8f1] p-6 sm:p-8 shadow-[0_25px_50px_-25px_rgba(0,0,0,0.35)] order-2 lg:order-1">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#a8874c]">What your listing gets</p>
-          <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-6">
-            {gets.map((g) => (
-              <li key={g.t} className="flex gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#12303d] text-[#f5f1e7]"><g.icon className="h-4 w-4" aria-hidden="true" /></span>
-                <div>
-                  <p className="font-semibold">{g.t}</p>
-                  <p className="text-sm text-[#5b6466] leading-relaxed mt-0.5">{g.d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-7 pt-6 border-t border-[#dcd5c4] grid grid-cols-2 gap-4">
-            <div>
-              <p className="lp-serif text-4xl font-light text-[#12303d]">2%</p>
-              <p className="text-sm text-[#5b6466]">higher sale price on average</p>
-            </div>
-            <div>
-              <p className="lp-serif text-4xl font-light text-[#12303d]">Faster</p>
-              <p className="text-sm text-[#5b6466]">more likely to go pending in the first 14 days</p>
-            </div>
-          </div>
+        {/* Left: Showcase-style preview of Jacob's listing */}
+        <div className="order-2 lg:order-1">
+          <ShowcasePreview />
         </div>
 
         {/* Right: headline + results */}
@@ -67,8 +39,18 @@ export default function ZillowShowcase() {
             ))}
           </div>
           <p className="mt-2 text-[13px] text-[#5b6466]">Showcase listings vs. similar nearby listings, first 14 days. Source: Zillow.</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-lg bg-[#12303d] text-[#f5f1e7] p-4">
+              <p className="lp-serif text-3xl font-light">2%</p>
+              <p className="text-sm text-[#d3dee2]">higher sale price on average</p>
+            </div>
+            <div className="rounded-lg bg-[#12303d] text-[#f5f1e7] p-4">
+              <p className="lp-serif text-3xl font-light">Faster</p>
+              <p className="text-sm text-[#d3dee2]">more likely to go pending in the first 14 days</p>
+            </div>
+          </div>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['Map standout', 'Premium layout', 'Emailed to buyers', 'Buyers reach me'].map((c, i) => (
+            {['Priority placement', 'Map standout', 'Premium layout', 'Floor plan & tour', 'Emailed to buyers', 'Buyers reach me'].map((c, i) => (
               <span key={c} className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold ${i === 0 ? 'bg-[#12303d] text-[#f5f1e7]' : 'bg-[#fbf8f1] border border-[#dcd5c4]'}`}>
                 <Check className="h-3.5 w-3.5 text-[#c9a96e]" aria-hidden="true" />{c}
               </span>
