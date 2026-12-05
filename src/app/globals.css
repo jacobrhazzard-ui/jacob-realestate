@@ -61,3 +61,7 @@ Montserrat  */
 /* Keep third-party widgets (IDX carousel tooltips) from causing sideways scrolling on phones */
 html, body { overflow-x: clip; }
 @media (max-width: 767px) { .idx-tooltip { display: none !important; } }
+
+/* Seller ad landing page (/lp/...): serif headings + clean sans body */
+.lp-serif { font-family: var(--font-lp-serif), Georgia, 'Times New Roman', serif; }
+.lp-sans { font-family: var(--font-lp-sans), system-ui, -apple-system, 'Segoe UI', sans-serif; }
