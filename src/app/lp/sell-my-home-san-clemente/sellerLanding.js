@@ -181,7 +181,7 @@ export default function SellerLanding() {
                 <li key={p} className="flex items-start gap-2.5 text-[15px] text-[#e6edef]"><Check className="h-4 w-4 mt-1 shrink-0 text-[#c9a96e]" aria-hidden="true" />{p}</li>
               ))}
             </ul>
-            <div className="mt-8 pt-7 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div className="mt-8 pt-7 border-t border-white/15 grid grid-cols-2 sm:grid-cols-[auto_auto_auto_auto] sm:justify-between gap-5">
               <div>
                 <p className="lp-serif text-3xl">{GOOGLE_RATING.rating} <Stars className="text-sm align-middle" /></p>
                 <p className="text-[12px] text-[#b8c7cc]">Perfect Google rating</p>
@@ -195,7 +195,7 @@ export default function SellerLanding() {
                 <p className="text-[12px] text-[#b8c7cc]">Sold by Luxre Realty</p>
               </div>
               <div>
-                <p className="lp-serif text-3xl">Local expert</p>
+                <p className="lp-serif text-[1.6rem] leading-9 whitespace-nowrap">Local expert</p>
                 <p className="text-[12px] text-[#b8c7cc]">Born &amp; raised in San Clemente</p>
               </div>
             </div>
