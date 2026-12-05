@@ -7,17 +7,29 @@ import Navigation from '../navbar';
 // Full-screen video hero. Falls back to the poster image for visitors who
 // prefer reduced motion. If a phone blocks autoplay, the poster shows until the
 // first touch or scroll starts the video.
+// Current hero footage: 154 Avenida Miramar (Arcoa Films), cut from the 4K master.
+// To go back to the general San Clemente reel, point these at the san-clemente-hero files.
+const HERO = {
+  desktop: '/video/hero-ole-hanson.mp4', // 1920x1080
+  mobile: '/video/hero-ole-hanson-mobile.mp4', // 1080x1920, framed for tall phone screens
+  poster: '/video/hero-ole-hanson-poster.jpg',
+  mobilePoster: '/video/hero-ole-hanson-mobile-poster.jpg',
+};
+
 export default function VideoHero() {
   const ref = useRef(null);
   const [still, setStill] = useState(false); // only for reduced-motion visitors
   const [src, setSrc] = useState(null);
+  const [poster, setPoster] = useState(HERO.poster);
 
   useEffect(() => {
+    const phone = window.innerWidth < 768;
+    setPoster(phone ? HERO.mobilePoster : HERO.poster);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStill(true);
       return;
     }
-    setSrc(window.innerWidth < 768 ? '/video/san-clemente-hero-mobile.mp4' : '/video/san-clemente-hero.mp4');
+    setSrc(phone ? HERO.mobile : HERO.desktop);
   }, []);
 
   useEffect(() => {
@@ -58,7 +70,7 @@ export default function VideoHero() {
   return (
     <section className="relative h-[100svh] min-h-[560px] overflow-hidden text-white bg-black">
       {still ? (
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/video/san-clemente-hero-poster.jpg')" }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${poster}')` }} />
       ) : (
         <video
           ref={ref}
@@ -68,7 +80,7 @@ export default function VideoHero() {
           loop
           playsInline
           preload="auto"
-          poster="/video/san-clemente-hero-poster.jpg"
+          poster={poster}
           aria-hidden="true"
           src={src || undefined}
         />
