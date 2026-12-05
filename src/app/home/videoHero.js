@@ -8,12 +8,13 @@ import Navigation from '../navbar';
 // prefer reduced motion. If a phone blocks autoplay, the poster shows until the
 // first touch or scroll starts the video.
 // Current hero footage: 154 Avenida Miramar (Arcoa Films), cut from the 4K master.
+// Exterior, aerial, ocean and sunset shots only (no interiors), per Jacob.
 // To go back to the general San Clemente reel, point these at the san-clemente-hero files.
 const HERO = {
-  desktop: '/video/hero-ole-hanson.mp4', // 1920x1080
-  mobile: '/video/hero-ole-hanson-mobile.mp4', // 1080x1920, framed for tall phone screens
-  poster: '/video/hero-ole-hanson-poster.jpg',
-  mobilePoster: '/video/hero-ole-hanson-mobile-poster.jpg',
+  desktop: '/video/hero-miramar-outdoor.mp4', // 1920x1080
+  mobile: '/video/hero-miramar-outdoor-mobile.mp4', // 1080x1920, framed for tall phone screens
+  poster: '/video/hero-miramar-outdoor-poster.jpg',
+  mobilePoster: '/video/hero-miramar-outdoor-mobile-poster.jpg',
 };
 
 export default function VideoHero() {
