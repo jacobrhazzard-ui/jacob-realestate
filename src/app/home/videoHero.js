@@ -69,7 +69,7 @@ export default function VideoHero() {
   }, [src]);
 
   return (
-    <section className="relative h-[100svh] min-h-[560px] overflow-hidden text-white bg-black">
+    <section className="relative min-h-[100svh] overflow-hidden text-white bg-black">
       {still ? (
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${poster}')` }} />
       ) : (
@@ -90,7 +90,8 @@ export default function VideoHero() {
 
       <Navigation />
 
-      <div className="relative z-20 h-full flex flex-col justify-end md:justify-center px-6 md:px-16 pb-24 md:pb-0 max-w-7xl mx-auto">
+      {/* Top padding keeps the headline clear of the logo/nav on short screens (laptops, landscape phones). */}
+      <div className="relative z-20 min-h-[100svh] flex flex-col justify-end md:justify-center px-6 md:px-16 pt-32 md:pt-44 pb-24 md:pb-28 max-w-7xl mx-auto">
         <p className="f2 text-xs md:text-sm uppercase tracking-[0.35em] text-white/80 mb-6 hero-rise" style={{ animationDelay: '0.1s' }}>
           San Clemente &amp; Orange County Real Estate
         </p>
@@ -116,7 +117,7 @@ export default function VideoHero() {
         </div>
       </div>
 
-      <a href="#proof" aria-label="Scroll down" className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-2 text-white/70 hover:text-white">
+      <a href="#proof" aria-label="Scroll down" className="hidden md:flex [@media(max-height:820px)]:!hidden absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-2 text-white/70 hover:text-white">
         <span className="f2 text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <span className="block w-px h-10 bg-white/60 animate-pulse" />
       </a>
