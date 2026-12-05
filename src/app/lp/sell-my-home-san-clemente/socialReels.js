@@ -6,15 +6,17 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 // Jacob's social reach + four Instagram reels. Each reel uses Instagram's own
 // embed, so the real cover shows and a tap opens the video on Instagram.
 // To swap a reel, paste the code from its link (instagram.com/reel/<code>/).
-// Counts were read from Instagram and TikTok on Dec 4, 2026; update now and then.
+// Counts were read from Instagram, TikTok and Facebook on Dec 4, 2026; update now and then.
 export const SOCIAL = {
   asOf: 'December 4, 2026',
   instagram: { handle: 'jacobrhazzard', url: 'https://www.instagram.com/jacobrhazzard/', followers: 9438, posts: 440 },
   tiktok: { handle: 'jacobrhazzard', url: 'https://www.tiktok.com/@jacobrhazzard', followers: 1608, likes: '172.5K' },
+  // Facebook shows this rounded (8.9K followers).
+  facebook: { url: 'https://www.facebook.com/profile.php?id=100084211282142', followers: 8900 },
   // Jacob's own figure for monthly views across his social accounts.
   monthlyViews: '1M+',
 };
-export const totalFollowers = SOCIAL.instagram.followers + SOCIAL.tiktok.followers;
+export const totalFollowers = SOCIAL.instagram.followers + SOCIAL.tiktok.followers + SOCIAL.facebook.followers;
 export const followersLabel = `${Math.floor(totalFollowers / 1000)}K+`;
 
 const reels = [
@@ -38,7 +40,7 @@ export default function SocialReels({ onCta }) {
 
   const metrics = [
     { v: SOCIAL.monthlyViews, l: 'Views a month across my socials' },
-    { v: followersLabel, l: 'Followers on Instagram & TikTok' },
+    { v: followersLabel, l: 'Followers on Instagram, Facebook & TikTok' },
     { v: fmt(top.views), l: 'Views on one home tour' },
     { v: top.comments.toLocaleString('en-US'), l: 'Comments on that one video' },
     { v: SOCIAL.tiktok.likes, l: 'Likes on TikTok' },
@@ -106,11 +108,14 @@ export default function SocialReels({ onCta }) {
           <a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-white/50 px-7 py-4 uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition">
             Instagram @{SOCIAL.instagram.handle}
           </a>
+          <a href={SOCIAL.facebook.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-white/50 px-7 py-4 uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition">
+            Facebook
+          </a>
           <a href={SOCIAL.tiktok.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border border-white/50 px-7 py-4 uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition">
             TikTok @{SOCIAL.tiktok.handle}
           </a>
         </div>
-        <p className="px-4 sm:px-6 md:px-0 mt-5 text-xs text-white/40">Follower, view and comment counts from Instagram and TikTok as of {SOCIAL.asOf}. Monthly views are across Jacob&apos;s social accounts.</p>
+        <p className="px-4 sm:px-6 md:px-0 mt-5 text-xs text-white/40">Follower, view and comment counts from Instagram, Facebook and TikTok as of {SOCIAL.asOf}. Monthly views are across Jacob&apos;s social accounts.</p>
       </div>
     </section>
   );
