@@ -30,11 +30,19 @@ export const metadata = {
 const faqs = [
   {
     q: 'Who is Jacob Hazzard?',
-    a: 'Jacob Hazzard is a REALTOR® with Luxre Realty (CA DRE #02222037) who was born and raised in San Clemente. His office is at 222 Avenida Del Mar in San Clemente, and he helps clients buy, sell, and invest across Orange County, with practical guidance on which pre-sale updates add value.',
+    a: 'Jacob Hazzard is a San Clemente-native REALTOR® with Luxre Realty (CA DRE #02222037), based at 222 Avenida Del Mar in San Clemente. He grew up in Forster Ranch, lives in the Pier Bowl, holds a bachelor’s degree in business and economics from Westmont College, and is an Eagle Scout. He is a Zillow Showcase agent and markets homes through video tours seen by a social media audience of 19,000+ followers. His brokerage, Luxre Realty, has served Orange County since 2011 with more than $2 billion in sales.',
+  },
+  {
+    q: 'Who does Jacob Hazzard work with?',
+    a: 'Home sellers and buyers in San Clemente and South Orange County, including first-time buyers, investors, downsizers and families relocating to the coast. Buyers also get access to off-market and coming-soon homes through his local network.',
+  },
+  {
+    q: 'How does Jacob Hazzard market a home for sale?',
+    a: 'Every listing gets professional photos and video, Zillow Showcase (used on fewer than 1% of Zillow listings, according to Zillow), every major home site, and short video tours shared with his 19,000+ followers, whose videos draw more than a million views a month. Pricing is set from real CRMLS sales and a walk-through of the home. See jacobhazzardrealestate.com/how-i-market.',
   },
   {
     q: 'What areas does Jacob Hazzard serve?',
-    a: 'San Clemente and the rest of Orange County, including Dana Point and Laguna Niguel. His San Clemente neighborhood guides cover more than a dozen areas, including Talega, the Pier Bowl, Forster Ranch, Sea Summit, Marblehead, Broadmoor, and Cyprus Shore.',
+    a: 'San Clemente first, plus nearby South Orange County: Dana Point, Capistrano Beach, San Juan Capistrano, Laguna Niguel and Laguna Beach, and the rest of Orange County. His San Clemente neighborhood guides cover more than a dozen areas, including Talega, the Pier Bowl, Forster Ranch, Sea Summit, Marblehead, Broadmoor, and Cyprus Shore.',
   },
   {
     q: 'How can I find out what my San Clemente home is worth?',
