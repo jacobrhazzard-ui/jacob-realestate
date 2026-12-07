@@ -121,12 +121,12 @@ function ReelTile({ r, offset }) {
   );
 }
 
-export default function SocialReels({ onCta, phone, tel }) {
+export default function SocialReels({ onCta, phone, tel, title = 'Your home, in front of a million eyes a month.' }) {
   return (
     <section id="instagram" className="bg-[#12303d] text-[#f5f1e7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 grid lg:grid-cols-2 gap-10 lg:gap-14 items-end">
         <div>
-          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-[1.08]">Your home, in front of a million eyes a month.</h2>
+          <h2 className="lp-serif text-4xl sm:text-5xl font-light leading-[1.08]">{title}</h2>
           <p className="mt-5 text-lg leading-relaxed text-[#d3dee2] max-w-xl">
             I turn listings into short video tours on Instagram, Facebook, TikTok and YouTube, where my videos get over a million views a month. That means buyers start noticing your home early.
           </p>
