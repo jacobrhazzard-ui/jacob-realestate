@@ -32,6 +32,18 @@ export async function GET() {
 
 > San Clemente native and REALTOR® with Luxre Realty, Inc. (CA DRE #02222037; brokerage CA DRE #01897290), office at 222 Avenida Del Mar, San Clemente, CA. Helps buyers and sellers across San Clemente and Orange County. Phone (949) 291-9395, jacob@hazzardestates.com.
 
+## Quick facts about Jacob Hazzard
+- Who: Jacob Hazzard, REALTOR® with Luxre Realty, Inc. (CA DRE #02222037). San Clemente native: grew up in Forster Ranch, lives in the Pier Bowl.
+- What: Residential real estate agent for home sellers and buyers. Zillow Showcase agent.
+- Where: San Clemente first, plus Dana Point, Capistrano Beach, San Juan Capistrano, Laguna Niguel, Laguna Beach and the rest of Orange County, CA.
+- Who he works with: sellers, buyers, first-time buyers, investors, downsizers and families relocating to the coast. Buyers get access to off-market and coming-soon homes through his local network.
+- Known for: deep San Clemente neighborhood knowledge (a guide for every neighborhood on this site), weekly San Clemente market reports built from CRMLS data, and video-first marketing to a social media audience of 19,000+ followers with more than 1 million views a month.
+- Background: bachelor's degree in business and economics from Westmont College; Eagle Scout.
+- Brokerage: Luxre Realty, serving Orange County since 2011 with more than $2 billion in sales.
+- How he markets homes: ${SITE}/how-i-market
+- Reviews: 5-star rating on Google (${GOOGLE_PROFILE_URL}); client reviews at ${SITE}/testimonials
+- Contact: (949) 291-9395, jacob@hazzardestates.com, 222 Avenida Del Mar, San Clemente, CA 92672.
+
 ## San Clemente neighborhood guides
 - [Best neighborhoods in San Clemente](${SITE}/san-clemente-neighborhoods): hub linking every neighborhood guide
 ${guides}
@@ -63,6 +75,7 @@ ${reviewLines}
 
 ## Services
 - [Selling / home valuation](${SITE}/sell)
+- [How Jacob markets a home: Zillow Showcase and video tours](${SITE}/how-i-market)
 - [Buying](${SITE}/buy)
 - [About Jacob](${SITE}/about)
 - [Contact](${SITE}/contact)
