@@ -31,7 +31,7 @@ export const posts = [
     category: 'Market Update',
     title: 'One New Listing in Seven Days: San Clemente’s Quiet December Start',
     excerpt:
-      'The first week of December in San Clemente: just 1 new listing, 5 homes under contract and 8 closings, with 97 homes for sale. Rates held at 7.21% heading into Fed week, Christmas Nights at the Casa, the Village Art Faire, the Old Town Christmas Festival and the Santa Run are this weekend, and we take a closer look at Cyprus Shore.',
+      'The first week of December in San Clemente: just 1 new listing, 5 homes under contract and 8 closings, with 97 homes for sale. Rates held at 7.21% heading into Fed week, Christmas Nights at the Casa, the Village Art Faire, the Old Town Christmas Festival and the Santa Run are this weekend, my Ole Hanson listing on Avenida Miramar hits the market Wednesday, and we take a closer look at Cyprus Shore.',
     summary:
       'From December 1 to 7, only 1 new San Clemente listing came on the market (as coming soon), while 5 homes went under contract and 8 closed at a median $1,565,000, according to CRMLS. There are 97 homes for sale, down from 108 a week ago. November finished with 36 sales at a median $2,005,250, up 6.7% from November 2025. The 30-year average held at 7.21%, according to Freddie Mac, with the Federal Reserve meeting December 8–9.',
     neighborhoods: ['cyprus-shore'],
@@ -116,7 +116,17 @@ export const posts = [
       },
       { type: 'h2', text: 'This Week in San Clemente' },
       { type: 'p', text: 'Here is what moved from December 1 to 7. The five homes that went under contract had a median list price of $1,800,000, and the eight that closed sold at a median 99.8% of their final list price.' },
-      { type: 'p', text: 'One home to watch: my listing at 154 Avenida Miramar, an original 1928 Ole Hanson with a rooftop ocean-view deck, officially hits the market this Wednesday, December 9.' },
+      { type: 'h2', text: 'Coming Soon: 154 Avenida Miramar' },
+      { type: 'p', text: 'One home to watch: my listing at 154 Avenida Miramar, an original 1928 Ole Hanson in the heart of San Clemente, officially hits the market this Wednesday, December 9, at $2,800,000. The first open house is Saturday, December 12.' },
+      {
+        type: 'photo',
+        src: '/listings/154-avenida-miramar.jpg',
+        alt: '154 Avenida Miramar, an original 1928 Ole Hanson home in San Clemente',
+        aspect: 'aspect-[16/9]',
+        overlay: 'Coming Soon · 154 Avenida Miramar',
+        caption: '3 bed, 2 bath, 1,747 sq ft · Rooftop deck with ocean views to Catalina · Separate upstairs living space with its own kitchen · Active Mills Act contract · Walk to Avenida Del Mar, the beach and the Pier. Tap to watch the video tour.',
+        href: '/#coming-soon',
+      },
       {
         type: 'snapshot',
         title: 'San Clemente, all home types, right now',
