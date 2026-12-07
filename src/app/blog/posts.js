@@ -124,8 +124,9 @@ export const posts = [
         alt: '154 Avenida Miramar, an original 1928 Ole Hanson home in San Clemente',
         aspect: 'aspect-[16/9]',
         overlay: 'Coming Soon · 154 Avenida Miramar',
-        caption: '3 bed, 2 bath, 1,747 sq ft · Rooftop deck with ocean views to Catalina · Separate upstairs living space with its own kitchen · Active Mills Act contract · Walk to Avenida Del Mar, the beach and the Pier. Tap to watch the video tour.',
-        href: '/#coming-soon',
+        caption: '3 bed, 2 bath, 1,747 sq ft · Rooftop deck with ocean views to Catalina · Separate upstairs living space with its own kitchen · Active Mills Act contract · Walk to Avenida Del Mar, the beach and the Pier.',
+        credit: 'Watch the video tour',
+        href: 'https://www.jacobhazzardrealestate.com/#coming-soon',
       },
       {
         type: 'snapshot',
