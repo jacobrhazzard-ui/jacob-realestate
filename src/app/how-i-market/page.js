@@ -24,10 +24,10 @@ export default function HowIMarketPage() {
         <div className="max-w-6xl mx-auto px-6 pt-40 md:pt-48 pb-16 md:pb-20">
           <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c9a96e]">How I market your home</p>
           <h1 className="mt-4 lp-serif text-4xl sm:text-6xl font-light leading-[1.05] max-w-4xl">
-            More eyes on your home than any sign in the yard.
+            Your home deserves a <em className="text-[#c9a96e] not-italic">Just Sold</em> sign on the front lawn.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#d3dee2] max-w-2xl">
-            Every listing gets Zillow Showcase, professional photos and video, and short video tours shared with an audience of 19,000+ followers who watch more than a million times a month.
+            Here&apos;s how I get it there: Zillow Showcase, professional photos and video, and short video tours shared with 19,000+ followers who watch more than a million times a month.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/sell#property-valuation" className="inline-flex items-center rounded-md bg-[#f5f1e7] text-[#12303d] px-5 py-3.5 font-semibold hover:bg-white transition">
