@@ -24,7 +24,7 @@ export default function HowIMarketPage() {
         <div className="max-w-6xl mx-auto px-6 pt-40 md:pt-48 pb-16 md:pb-20">
           <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c9a96e]">How I market your home</p>
           <h1 className="mt-4 lp-serif text-4xl sm:text-6xl font-light leading-[1.05] max-w-4xl">
-            Your home deserves a <em className="text-[#c9a96e] not-italic">Just Sold</em> sign on the front lawn.
+            Your home, in front of a <em className="text-[#c9a96e] not-italic">million eyes</em> a month.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#d3dee2] max-w-2xl">
             Here&apos;s how I get it there: Zillow Showcase, professional photos and video, and short video tours shared with 19,000+ followers who watch more than a million times a month.
@@ -40,7 +40,7 @@ export default function HowIMarketPage() {
         </div>
       </section>
 
-      <SocialReels onCta={goContact} phone={PHONE} tel={TEL} />
+      <SocialReels onCta={goContact} phone={PHONE} tel={TEL} title="Video tours buyers actually watch." />
 
       <ZillowShowcase />
 
