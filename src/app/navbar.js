@@ -19,7 +19,8 @@ const Navigation = ({ compact = false } = {}) => {
             href: '/sell',
             dropdownItems: [
                 { label: 'Property Valuation', href: '/sell#property-valuation' },
-                { label: 'Past Successes', href: '/sell#past-successes' }
+                { label: 'Past Successes', href: '/sell#past-successes' },
+                { label: 'How I Market Your Home', href: '/how-i-market' }
             ]
         },
         { 
