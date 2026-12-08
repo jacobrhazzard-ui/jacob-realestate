@@ -123,11 +123,16 @@ export default function Home() {
                 <p className="f2 text-base md:text-lg text-white/75 mt-3">{[l.city, l.beds && `${l.beds} bd`, l.baths && `${l.baths} ba`].filter(Boolean).join('  ·  ')}</p>
                 {l.note && <p className="f2 text-lg text-[#d8c39e] italic mt-6">{l.note}</p>}
                 {l.price && <p className="f1 font-extralight text-4xl md:text-5xl mt-8">{l.price}</p>}
+                {l.openHouse && <p className="f2 text-sm uppercase tracking-[0.25em] text-white mt-5">{l.openHouse}</p>}
                 <div className="flex flex-wrap gap-4 mt-10">
                   {l.cta && (
                     <a href={l.cta.href} className="inline-block f2 text-sm uppercase tracking-[0.2em] bg-white text-[#123a5a] px-8 py-4 hover:bg-[#d8c39e] transition">{l.cta.label}</a>
                   )}
-                  <Link href="/listings#active" className="inline-block f2 text-sm uppercase tracking-[0.2em] border border-white/70 px-8 py-4 hover:bg-white hover:text-[#123a5a] transition">All listings</Link>
+                  {l.showcase ? (
+                    <a href={l.showcase} target="_blank" rel="noopener" className="inline-block f2 text-sm uppercase tracking-[0.2em] border border-white/70 px-8 py-4 hover:bg-white hover:text-[#123a5a] transition">Full Tour on Zillow</a>
+                  ) : (
+                    <Link href="/listings#active" className="inline-block f2 text-sm uppercase tracking-[0.2em] border border-white/70 px-8 py-4 hover:bg-white hover:text-[#123a5a] transition">All listings</Link>
+                  )}
                 </div>
               </Reveal>
             </div>

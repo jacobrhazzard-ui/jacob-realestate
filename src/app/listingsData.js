@@ -11,7 +11,7 @@ export const listingSections = [
     eyebrow: 'Now Available',
     title: 'Active & Coming Soon',
     listings: [
-      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, sqft: 1747, price: '$2,800,000', video: { id: '1252847069', h: '7dbb6baad2' }, status: 'Coming Soon', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, image: '/listings/154-avenida-miramar.jpg' },
+      { address: '154 Avenida Miramar', city: 'San Clemente', beds: 3, baths: 2, sqft: 1747, price: '$2,800,000', video: { id: '1252847069', h: '7dbb6baad2' }, status: 'Active', note: 'Original 1928 Ole Hanson · rooftop ocean-view deck · Mills Act', openHouse: 'Open House · Sat 12/12 11–1 & 3–5 · Sun 12/13 11–1', cta: { label: 'Get Open House Details', href: 'https://form.jotform.com/262540630184048' }, showcase: 'https://www.zillow.com/homedetails/154-Avenida-Miramar-San-Clemente-CA-92672/25143502_zpid/', image: '/listings/154-avenida-miramar.jpg' },
     ],
   },
   {

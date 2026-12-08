@@ -29,7 +29,7 @@ function PlaceholderImage() {
 }
 
 export default function ListingCard({ listing }) {
-  const { address, city, beds, baths, sqft, price, date, status, note, image, cta, video } = listing;
+  const { address, city, beds, baths, sqft, price, date, status, note, image, cta, video, openHouse, showcase } = listing;
   const specs = [
     formatBeds(beds),
     baths !== undefined && `${baths} ba`,
@@ -63,6 +63,12 @@ export default function ListingCard({ listing }) {
           <p className="mt-4 text-sm text-gray-600 f2">{specs.join(' · ')}</p>
         )}
         {note && <p className="mt-2 text-sm italic text-[#8a7350] f2">{note}</p>}
+        {openHouse && <p className="mt-2 text-xs uppercase tracking-widest font-semibold text-emerald-800 f2">{openHouse}</p>}
+        {showcase && (
+          <a href={showcase} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#123a5a] f2 underline underline-offset-4">
+            View the full Zillow Showcase →
+          </a>
+        )}
         {video && (
           <a href={`https://vimeo.com/${video.id}/${video.h}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#123a5a] f2 underline underline-offset-4">
             ▶ Watch the video tour
