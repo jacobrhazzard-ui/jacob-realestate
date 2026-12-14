@@ -133,7 +133,7 @@ export const posts = [
         type: 'takeaways',
         items: [
           { who: 'sellers', title: 'If you are selling', text: 'San Clemente homes that closed in November sold in a median 21 days at 98.3% of list price, according to CRMLS, while national sales slowed sharply. Buyers here are still showing up for homes that are priced well.' },
-          { who: 'buyers', title: 'If you are buying', text: 'The Fed’s hike moved the 30-year average up only 0.02 points, to 7.23%. Try the calculator above with your own numbers, and talk with your lender about how a rate lock works if you are close to writing an offer.' },
+          { who: 'buyers', title: 'If you are buying', text: 'In Freddie Mac’s survey released the day after the Fed’s hike, the 30-year average rose just 0.02 points, to 7.23%. Try the calculator above with your own numbers, and talk with your lender about how a rate lock works if you are close to writing an offer.' },
         ],
       },
       { type: 'lights' },
