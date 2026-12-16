@@ -10,7 +10,7 @@ export const agent = {
   url: SITE,
   telephone: '+1-949-291-9395',
   email: 'jacob@hazzardestates.com',
-  image: `${SITE}/headshot1.jpg`,
+  image: `${SITE}/headshot3.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: '222 Avenida Del Mar',
@@ -42,7 +42,7 @@ export const author = {
   name: 'Jacob Hazzard',
   jobTitle: 'REALTOR®',
   url: `${SITE}/about`,
-  image: `${SITE}/headshot1.jpg`,
+  image: `${SITE}/headshot3.png`,
   telephone: '+1-949-291-9395',
   email: 'jacob@hazzardestates.com',
   homeLocation: { '@type': 'City', name: 'San Clemente, CA' },

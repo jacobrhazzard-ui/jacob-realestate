@@ -166,7 +166,7 @@ export default function BuyPage() {
       {/* Why buy with Jacob */}
       <section className="grid lg:grid-cols-2 bg-[#faf8f4]">
         <div className="relative h-[60vh] lg:h-auto lg:min-h-[720px]">
-          <Image src="/headshot1.jpg" alt="Jacob Hazzard, San Clemente REALTOR® with Luxre Realty" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[center_20%]" />
+          <Image src="/headshot3.png" alt="Jacob Hazzard, San Clemente REALTOR® with Luxre Realty" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
         </div>
         <div className="flex items-center px-6 py-20 md:px-16 lg:px-20">
           <Reveal className="max-w-lg">
