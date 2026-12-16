@@ -1,4 +1,3 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import { JsonLd, SITE, agent, author } from './jsonld';
 import "./globals.css";
 import Script from "next/script";
@@ -6,17 +5,11 @@ import ContactPopup from "./contactPopup";
 
 // Google Analytics 4 measurement ID (G-XXXXXXX). Leave empty to turn GA off.
 const GA_ID = "G-V771GFXRMT";
-import { Inter, Montserrat, Roboto, Playfair_Display, Merriweather } from 'next/font/google'
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'aos/dist/aos.css';
 
-const inter = Inter({ subsets: ['latin'] })
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] })
-const roboto = Roboto({ subsets: ['latin'], weight: ['300', '400', '500', '700'] });
-const playfairDisplay = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const merriweather = Merriweather({ subsets: ['latin'], weight: ['300', '400', '700'] });
 
 
 // app/layout.js (or a separate metadata file imported by layout)
@@ -55,7 +48,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${montserrat.variable}`}
+        
       >
         <JsonLd
           data={[
