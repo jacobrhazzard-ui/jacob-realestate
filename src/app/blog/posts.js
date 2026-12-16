@@ -26,7 +26,7 @@
 export const posts = [
   {
     slug: 'san-clemente-market-update-december-14-2026',
-    published: false,
+    published: true,
     date: '2026-12-16',
     category: 'Market Update',
     title: 'U.S. Home Sales Fell 6.2% in November. San Clemente’s Median Rose 6.7%.',
