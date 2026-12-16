@@ -1,4 +1,5 @@
 'use client';
+// Used on the Buy page.
 
 import { useEffect } from 'react';
 
