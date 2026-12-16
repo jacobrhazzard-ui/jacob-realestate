@@ -27,20 +27,20 @@ export const posts = [
   {
     slug: 'san-clemente-market-update-december-14-2026',
     published: false,
-    date: '2026-12-14',
+    date: '2026-12-16',
     category: 'Market Update',
     title: 'U.S. Home Sales Fell 6.2% in November. San Clemente’s Median Rose 6.7%.',
     excerpt:
       'National home sales fell to a 3.49 million pace in November while San Clemente’s median sale price finished the month at $2,005,250, up 6.7% from a year earlier. The Fed raised rates, the 30-year average ticked up to 7.23%, Santa visits the Pier at sunset this weekend, and we take a closer look at Broadmoor.',
     summary:
-      'San Clemente finished November with 36 closed sales at a median $2,005,250, up 6.7% from November 2025, according to CRMLS. Nationally, existing-home sales fell 6.2% in November to a 3.49 million annual pace and the median price slipped 0.1% to $409,400, according to NAR. The Federal Reserve raised its target range a quarter point on December 9, and the 30-year mortgage average rose to 7.23%, according to Freddie Mac.',
+      'San Clemente has 87 homes for sale, down from 97 a week ago, and 4 went under contract from December 9 to 16, according to CRMLS. The city finished November with 36 closed sales at a median $2,005,250, up 6.7% from November 2025, according to CRMLS. Nationally, existing-home sales fell 6.2% in November to a 3.49 million annual pace and the median price slipped 0.1% to $409,400, according to NAR. The Federal Reserve raised its target range a quarter point on December 9, and the 30-year mortgage average rose to 7.23%, according to Freddie Mac.',
     neighborhoods: ['broadmoor'],
     image: 'https://images.unsplash.com/photo-1704813613981-56f8fa6c9bdf',
     imageAlt: 'Morning haze over the San Clemente Pier',
     theme: 'holiday',
     greeting: 'Happy holidays from San Clemente',
     body: [
-      { type: 'lede', text: 'Across the country, November was a slow month for home sales. Existing-home sales fell 6.2% from October to a 3.49 million annual pace, according to the National Association of REALTORS®.' },
+      { type: 'lede', text: 'San Clemente is down to 87 homes for sale, from 97 a week ago, according to CRMLS. Across the country, November was a slow month: existing-home sales fell 6.2% from October to a 3.49 million annual pace, according to the National Association of REALTORS®.' },
       { type: 'p', text: 'San Clemente held its value. The 36 homes that closed here in November sold at a median $2,005,250, up 6.7% from a year earlier, according to CRMLS.' },
       { type: 'h2', text: 'Around Town' },
       {
@@ -68,6 +68,43 @@ export const posts = [
         cost: '$15 general, $10 members, free for kids 12 and under',
         text: 'If you missed it last week, Casa Romantica lights up its gardens again on Friday. Online reservations close at 4 p.m., but you can also buy tickets at the door.',
         href: 'https://www.casaromantica.org/?p=34198',
+      },
+      { type: 'h2', text: 'This Week in San Clemente' },
+      { type: 'p', text: 'Here is what moved from December 9 to 16. Six new listings came on (three as coming soon), four homes went under contract at a median list price of $2,295,000, and three closed at a median 97.8% of their final list price.' },
+      {
+        type: 'snapshot',
+        title: 'San Clemente, all home types, right now',
+        items: [
+          { value: '87', label: 'Homes for sale', change: 'Median list price $1,995,999 (97 a week earlier)', dir: 'down' },
+          { value: '$936', label: 'Median list price per sq ft', change: 'Active listings', dir: 'flat' },
+          { value: '75', label: 'Median days on market', change: 'Active listings', dir: 'flat' },
+          { value: '6', label: 'New listings', change: 'Dec. 9–16 (3 coming soon, 3 active)', dir: 'flat' },
+          { value: '4', label: 'Went under contract', change: 'Dec. 9–16, median list price $2,295,000', dir: 'flat' },
+          { value: '3', label: 'Closed sales', change: 'Dec. 9–16, median $1,875,000 at 97.8% of list', dir: 'flat' },
+          { value: '2.4', label: "Months' supply", change: '87 active ÷ 36 November sales', dir: 'flat' },
+        ],
+        source: 'Source: CRMLS (California Regional MLS), San Clemente residential, pulled December 16, 2026. Months of supply is active listings divided by November closed sales.',
+      },
+      {
+        type: 'bars',
+        title: 'Homes for sale in San Clemente, week by week',
+        items: [
+          { label: 'November 23', value: 112 },
+          { label: 'November 30', value: 108 },
+          { label: 'December 7', value: 97 },
+          { label: 'December 16', value: 87 },
+        ],
+        note: 'Inventory is down 25 homes in about three weeks, the usual December slowdown in new listings.',
+        source: 'Source: CRMLS, San Clemente residential active listings, pulled weekly.',
+      },
+      {
+        type: 'snapshot',
+        title: 'December so far vs. a year ago',
+        items: [
+          { value: '16', label: 'Homes sold so far in December', change: '29 over the same dates in 2025', dir: 'down' },
+          { value: '$1.73M', label: 'Median sale price so far in December', change: '+2.4% vs. $1.69M a year ago', dir: 'up' },
+        ],
+        source: 'Source: CRMLS, closed residential sales in San Clemente, December 1–16, 2026 vs. December 1–16, 2025. Pulled December 16, 2026.',
       },
       { type: 'h2', text: 'Last Month at a Glance' },
       { type: 'p', text: 'With late-reported sales in, November finished with 36 closings, one fewer than a year earlier. Homes sold in a median 21 days at 98.3% of their final list price.' },
