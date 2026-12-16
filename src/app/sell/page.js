@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronRight, Home, TrendingUp, Camera, Users, Award, Clock, CheckCircle, Star, ArrowRight, Waves, MapPin, Eye } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
+import PageVideoHero from '../home/pageVideoHero';
+import Reveal from '../reveal';
 import Footer from '../footer';
-import ScrollToValuation from '../scrollButton2';
-import Navigation from '../navbar';
 import MarketingSection from './marketing';
 import SellPastSlide from '../sellpastslideshow';
 import ReviewQuote from '../reviewQuote';
@@ -94,122 +94,46 @@ export default function SellHomePage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white text-gray-900">
-            {/* Hero Section */}
-            <section className="relative min-h-screen flex items-center justify-center overflow-hidden" id="property-valuation" >
-                {/* Background Image */}
-                <div
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: "url('/cordoba8.jpeg')" }}
-                >
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-800/60 to-blue-900/70"></div>
+        <main className="min-h-screen bg-[#faf8f4] text-gray-900">
+            <PageVideoHero
+                eyebrow="Selling in San Clemente & Orange County"
+                title={<>Prepared to sell<br />for more.</>}
+                subtitle="A data-backed price, practical advice on which updates are worth making, and marketing that reaches more than a million views a month."
+                video={{ desktop: '/video/hero-miramar-outdoor.mp4', mobile: '/video/hero-miramar-outdoor-mobile.mp4', poster: '/video/hero-miramar-outdoor-poster.jpg' }}
+            >
+                <a href="#property-valuation" className="f2 text-sm uppercase tracking-[0.2em] bg-white text-black px-8 py-4 text-center hover:bg-white/85 transition">What&apos;s my home worth?</a>
+                <Link href="/how-i-market" className="f2 text-sm uppercase tracking-[0.2em] border border-white/80 px-8 py-4 text-center hover:bg-white hover:text-black transition">How I market homes</Link>
+                <a href="tel:+19492919395" className="f2 text-sm uppercase tracking-[0.2em] border border-white/80 px-8 py-4 text-center hover:bg-white hover:text-black transition">Call (949) 291-9395</a>
+            </PageVideoHero>
 
-                    {/* Navigation - Keep as requested */}
-                    <Navigation />
+            {/* Valuation */}
+            <section id="property-valuation" className="scroll-mt-8 grid lg:grid-cols-2 bg-white">
+                <div className="relative h-[50vh] lg:h-auto lg:min-h-[820px]">
+                    <Image src="/cordoba8.jpeg" alt="433 E Avenida Cordoba, San Clemente, sold by Jacob Hazzard" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-0 p-8 md:p-12 text-white max-w-lg">
+                        <p className="f2 text-xs uppercase tracking-[0.35em] text-white/70 mb-4">Free &amp; confidential</p>
+                        <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-3xl md:text-5xl leading-tight">A real valuation, in 24 hours</h2>
+                        <p className="f2 text-white/80 mt-4">Not an automated guess. I personally review your home against the sales that truly compare.</p>
+                    </div>
                 </div>
-
-                {/* Floating Ocean Elements */}
-                <div className="absolute inset-0 opacity-10">
-                    {[...Array(15)].map((_, i) => (
-                        <div
-                            key={i}
-                            className="absolute animate-pulse"
-                            style={{
-                                left: `${Math.random() * 100}%`,
-                                top: `${Math.random() * 100}%`,
-                                animationDelay: `${Math.random() * 4}s`,
-                                animationDuration: `${4 + Math.random() * 2}s`
-                            }}
-                        >
-                            <Waves className="h-4 w-4 text-blue-300 transform rotate-45" />
-                        </div>
-                    ))}
-                </div>
-
-                <div className="relative z-10 max-w-7xl mx-auto px-6 py-50 pb-0 md:py-25">
-                    <div className="grid lg:grid-cols-2 gap-10 md:gap-20 items-center md:pt-20">
-                        {/* Left Side - Content */}
-                        <div className="text-white">
-                            <div className="mb-8  hidden lg:block">
-                                <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm px-8 py-4 border border-white/10 ">
-                                    <MapPin className="h-5 w-5 text-blue-400" />
-                                    <span className="text-sm font-medium tracking-[0.15em] uppercase">Expert Real Estate Service</span>
-                                </div>
-                            </div>
-
-                            <h1 className="text-6xl lg:text-8xl font-extralight leading-[0.85] mb-8 tracking-tight">
-                                EXCEPTIONAL
-                                <span className="block font-light text-blue-400 italic">
-                                    SERVICE
-                                </span>
-                                <span className="block text-4xl lg:text-5xl font-thin tracking-wider text-gray-300">
-                                    EVERY PROPERTY
-                                </span>
-                            </h1>
-
-                            <div className="w-24 h-px bg-gradient-to-r from-blue-100 to-transparent mb-8"></div>
-
-                            <p className="text-xl text-gray-200 leading-relaxed mb-12 font-light max-w-lg">
-                                Where personalized attention meets strategic market expertise. Discover your property&apos;s true potential through comprehensive analysis and proven results.
-                            </p>
-                            <div className="grid grid-cols-3 gap-8 mb-12">
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium font-normal text-blue-400 mb-1">Tailored Strategy</div>
-                                    <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Custom marketing for every home</div>
-                                </div>
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium font-normal text-blue-400 mb-1">Pre-Sale Know-How</div>
-                                    <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Updates that add value</div>
-                                </div>
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium font-normal text-blue-400 mb-1">Trusted Network</div>
-                                    <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Contractors, stagers, and designers</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <ScrollToValuation />
-
-                        {/* Right Side - Form */}
-                        <div className="relative">
-                            <div className="bg-white/95 backdrop-blur-xl p-12 border border-gray-200/50 shadow-2xl">
-                                {/* Form Header */}
-                                <div className="mb-10">
-                                    <div className="flex items-center gap-4 mb-6">
-                                        <div className="w-12 h-12 bg-slate-900 flex items-center justify-center" id='home-valuation'  >
-                                            <Home className="h-6 w-6 text-white" />
-                                        </div>
-                                        <div>
-                                            <h2 className="text-3xl font-light text-gray-900">
-                                                Property Valuation
-                                            </h2>
-                                            <div className="w-16 h-px bg-blue-500 mt-2"></div>
-                                        </div>
-                                    </div>
-                                    <p className="text-gray-600 font-light leading-relaxed">
-                                        Receive your comprehensive market analysis within 24 hours
-                                    </p>
-                                    {/* Instant estimate via Homebot */}
-                                    <a
-                                        href="https://hmbt.co/kchWWZ"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="mt-6 flex items-center justify-between gap-4 border border-slate-900 px-5 py-4 hover:bg-slate-900 hover:text-white transition group"
-                                    >
-                                        <span>
-                                            <span className="block text-sm font-medium uppercase tracking-[0.15em]">Just curious? Get an instant estimate</span>
-                                            <span className="block text-xs text-gray-500 group-hover:text-gray-300 mt-1">Free automated home value report, updated monthly</span>
-                                        </span>
-                                        <span aria-hidden="true" className="text-xl">&rarr;</span>
-                                    </a>
-                                    <p className="mt-4 text-xs text-gray-500 uppercase tracking-[0.15em]">Or get a precise valuation from Jacob below</p>
-                                </div>
-
-                                {!isSubmitted ? (
+                <div className="flex items-center px-6 py-16 md:px-16 lg:px-20">
+                    <div className="w-full max-w-xl" id="home-valuation">
+                        <p className="f2 text-xs uppercase tracking-[0.35em] text-gray-500 mb-4">Property valuation</p>
+                        <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-3xl md:text-4xl text-black">What&apos;s my home worth?</h2>
+                        <a href="https://hmbt.co/kchWWZ" target="_blank" rel="noopener noreferrer" className="mt-8 flex items-center justify-between gap-4 border border-black px-5 py-4 hover:bg-black hover:text-white transition group">
+                            <span>
+                                <span className="block f2 text-sm uppercase tracking-[0.15em]">Just curious? Get an instant estimate</span>
+                                <span className="block f2 text-xs text-gray-500 group-hover:text-gray-300 mt-1">Free automated home value report, updated monthly</span>
+                            </span>
+                            <span aria-hidden="true" className="text-xl">&rarr;</span>
+                        </a>
+                        <p className="mt-6 mb-8 f2 text-xs text-gray-500 uppercase tracking-[0.15em]">Or get a precise valuation from Jacob</p>
+                        {!isSubmitted ? (
                                     <div className="space-y-6">
                                         {/* Property Address */}
-                                        <div className="space-y-3" >
-                                            <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                        <div className="space-y-1" >
+                                            <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                 Property Address
                                             </label>
                                             <input
@@ -219,13 +143,13 @@ export default function SellHomePage() {
                                                 onChange={handleInputChange}
                                                 required
                                                 placeholder="Enter your property address"
-                                                className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light text-lg bg-transparent focus:outline-none"
+                                                className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-6">
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     City
                                                 </label>
                                                 <input
@@ -235,11 +159,11 @@ export default function SellHomePage() {
                                                     onChange={handleInputChange}
                                                     required
                                                     placeholder="City"
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 />
                                             </div>
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     ZIP Code
                                                 </label>
                                                 <input
@@ -249,14 +173,14 @@ export default function SellHomePage() {
                                                     onChange={handleInputChange}
                                                     required
                                                     placeholder="ZIP"
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-6">
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     First Name
                                                 </label>
                                                 <input
@@ -266,11 +190,11 @@ export default function SellHomePage() {
                                                     onChange={handleInputChange}
                                                     required
                                                     placeholder="First name"
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 />
                                             </div>
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     Last Name
                                                 </label>
                                                 <input
@@ -280,13 +204,13 @@ export default function SellHomePage() {
                                                     onChange={handleInputChange}
                                                     required
                                                     placeholder="Last name"
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="space-y-3">
-                                            <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                        <div className="space-y-1">
+                                            <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                 Email Address
                                             </label>
                                             <input
@@ -296,12 +220,12 @@ export default function SellHomePage() {
                                                 onChange={handleInputChange}
                                                 required
                                                 placeholder="your.email@example.com"
-                                                className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                             />
                                         </div>
 
-                                        <div className="space-y-3">
-                                            <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                        <div className="space-y-1">
+                                            <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                 Phone Number
                                             </label>
                                             <input
@@ -311,20 +235,20 @@ export default function SellHomePage() {
                                                 onChange={handleInputChange}
                                                 required
                                                 placeholder="(949) 123-4567"
-                                                className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-6">
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     Timeline
                                                 </label>
                                                 <select
                                                     name="timeframe"
                                                     value={formData.timeframe}
                                                     onChange={handleInputChange}
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 >
                                                     <option value="">Select timeframe</option>
                                                     <option value="immediately">Ready to sell</option>
@@ -334,15 +258,15 @@ export default function SellHomePage() {
                                                     <option value="just exploring">Exploring options</option>
                                                 </select>
                                             </div>
-                                            <div className="space-y-3">
-                                                <label className="block text-xs font-medium text-gray-700 uppercase tracking-[0.15em]">
+                                            <div className="space-y-1">
+                                                <label className="block f2 text-[11px] text-gray-600 uppercase tracking-[0.2em]">
                                                     Property Type
                                                 </label>
                                                 <select
                                                     name="propertyType"
                                                     value={formData.propertyType}
                                                     onChange={handleInputChange}
-                                                    className="w-full px-6 py-4 border-b-2 border-gray-200 focus:border-blue-500 transition-all font-light bg-transparent focus:outline-none"
+                                                    className="w-full py-3 border-b border-gray-300 focus:border-black transition-all f2 text-base bg-transparent focus:outline-none"
                                                 >
                                                     <option value="">Select property type</option>
                                                     <option value="single-family">Single-Family Home</option>
@@ -362,9 +286,9 @@ export default function SellHomePage() {
 
                                         <button
                                             onClick={handleSubmit}
-                                            className="w-full bg-slate-900 text-white py-5 px-8 font-medium hover:bg-slate-800 transition-all duration-300 flex items-center justify-center gap-4 group shadow-lg transform hover:scale-[1.02] mt-8"
+                                            className="w-full bg-black text-white py-5 px-8 f2 text-sm uppercase tracking-[0.2em] hover:bg-gray-800 transition flex items-center justify-center gap-4 group mt-6"
                                         >
-                                            <span className="text-lg uppercase tracking-wider">Request Analysis</span>
+                                            <span>Get my home value</span>
                                             <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                                         </button>
 
@@ -374,104 +298,58 @@ export default function SellHomePage() {
                                     </div>
                                 ) : (
                                     <div className="text-center py-20">
-                                        <div className="w-20 h-20 bg-slate-900 flex items-center justify-center mx-auto mb-8">
+                                        <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-8">
                                             <CheckCircle className="h-10 w-10 text-white" />
                                         </div>
-                                        <h3 className="text-2xl font-light text-gray-900 mb-6">
+                                        <h3 className="f1 font-extralight uppercase tracking-[0.08em] text-2xl text-gray-900 mb-6">
                                             Analysis Request Received
                                         </h3>
-                                        <div className="w-16 h-px bg-blue-500 mx-auto mb-4"></div>
+                                        <div className="w-16 h-px bg-[#d8c39e] mx-auto mb-4"></div>
                                         <p className="text-gray-600 font-light leading-relaxed">
                                             Your property analysis is in motion. Expect comprehensive market insights and strategic recommendations within 24 hours.
                                         </p>
                                     </div>
                                 )}
-                            </div>
+                    </div>
+                </div>
+            </section>
 
-                            {/* Sharp Geometric Elements */}
-                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20"></div>
-                            <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-slate-900/10"></div>
-                        </div>
-                    </div>
+            {/* Proof strip */}
+            <section className="bg-black text-white py-16 px-6">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                    {[
+                        ['Priced right', 'Built on the sales that truly compare, street by street'],
+                        ['Prepared to sell', 'Which updates add value, and which don’t'],
+                        ['Seen everywhere', 'Zillow Showcase, pro video and 19K+ social followers'],
+                    ].map(([v, l], i) => (
+                        <Reveal key={v} delay={i * 120}>
+                            <p className="f1 font-extralight text-2xl md:text-3xl tracking-wide uppercase">{v}</p>
+                            <p className="f2 text-[11px] uppercase tracking-[0.25em] text-white/60 mt-3">{l}</p>
+                        </Reveal>
+                    ))}
                 </div>
             </section>
-            <section className="py-20 bg-slate-900">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="text-center mb-16">
-                        <div className="text-5xl font-extralight text-blue-400 mb-6">24-Hour Professional Valuation</div>
-                        <div className="text-xl text-gray-300 font-light max-w-4xl mx-auto leading-relaxed">
-                            Get an accurate, comprehensive property assessment from licensed real estate professionals—not automated estimates
-                        </div>
-                    </div>
-                </div>
-            </section>
+
             <ReviewQuote index={1} />
             <MarketingSection />
-            {/* Properties Showcase */}
             <SellPastSlide />
-            {/* CTA Section */}
-            <section className="relative py-40 overflow-hidden">
-                <div
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: "url('/cordoba2.jpeg')" }}
-                >
-                    <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-800/70 to-blue-900/80"></div>
-                </div>
 
-                <div className="relative z-10 max-w-6xl mx-auto px-6 text-center text-white">
-                    <div className="mb-8">
-                        <div className="inline-flex items-center gap-4 text-blue-400 mb-6">
-                            <div className="w-8 h-px bg-blue-400"></div>
-                            <Waves className="h-5 w-5" />
-                            <div className="w-8 h-px bg-blue-400"></div>
-                        </div>
+            {/* CTA */}
+            <section className="relative py-32 overflow-hidden text-white">
+                <Image src="/cordoba2.jpeg" alt="" fill sizes="100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-black/65" />
+                <Reveal className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+                    <p className="f2 text-xs uppercase tracking-[0.35em] text-white/70 mb-4">Let&apos;s talk</p>
+                    <h2 className="f1 font-extralight uppercase tracking-[0.08em] text-4xl md:text-6xl leading-tight">Your home deserves more</h2>
+                    <p className="f2 text-lg text-white/80 mt-6 max-w-2xl mx-auto">Whether you&apos;re selling a first home or a coastal estate, you&apos;ll get honest advice, careful pricing and a clear plan.</p>
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+                        <a href="#property-valuation" className="f2 text-sm uppercase tracking-[0.2em] bg-white text-black px-10 py-4 hover:bg-[#d8c39e] transition">Get my home value</a>
+                        <Link href="/contact" className="f2 text-sm uppercase tracking-[0.2em] border border-white/80 px-10 py-4 hover:bg-white hover:text-black transition">Schedule a consultation</Link>
                     </div>
-
-                    <h2 className="text-6xl lg:text-7xl font-extralight mb-8 leading-tight tracking-tight">
-                        YOUR PROPERTY
-                        <span className="block text-blue-400 italic font-light">DESERVES MORE</span>
-                    </h2>
-
-                    <div className="w-24 h-px bg-blue-400 mx-auto mb-12"></div>
-
-                    <p className="text-xl font-light text-gray-200 mb-16 max-w-4xl mx-auto leading-relaxed">
-                        Whether you&apos;re selling your first home or a luxury estate, experience the difference that dedicated expertise and personalized service make in today&apos;s market.
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row gap-8 justify-center">
-                        <a
-                            href="#top"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="bg-white text-slate-900 px-12 py-5 font-medium hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-4 group shadow-2xl transform hover:scale-105"
-                        >
-                            <span className="text-lg uppercase tracking-wider">Get Started</span>
-                            <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                        </a>
-                        <a
-                            href="/contact"
-                            className="border-2 border-white/30 text-white px-12 py-5 font-medium hover:bg-white hover:text-slate-900 transition-all duration-300 backdrop-blur-sm"
-                        >
-                            <span className="text-lg uppercase tracking-wider">Schedule Consultation</span>
-                        </a>
-                    </div>
-                </div>
-
-                {/* Floating elements */}
-                <div className="absolute top-20 left-20 opacity-20">
-                    <Waves className="h-8 w-8 text-blue-400 animate-pulse" />
-                </div>
-                <div className="absolute bottom-32 right-16 opacity-20">
-                    <Waves className="h-6 w-6 text-blue-400 animate-pulse" style={{ animationDelay: '1s' }} />
-                </div>
-                <div className="absolute top-1/2 left-12 opacity-20">
-                    <Waves className="h-4 w-4 text-blue-400 animate-pulse" style={{ animationDelay: '2s' }} />
-                </div>
+                </Reveal>
             </section>
 
             <Footer />
-        </div>
+        </main>
     );
 }

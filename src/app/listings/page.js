@@ -5,7 +5,7 @@ import ListingCard from '../listingCard';
 import { listingSections } from '../listingsData';
 
 export const metadata = {
-    title: 'Listings & Recent Sales',
+    title: 'San Clemente Listings & Recent Sales',
     description: 'Homes Jacob Hazzard has sold, represented buyers on, and leased across San Clemente, Dana Point, Laguna Niguel and Orange County — plus exclusive off-market opportunities.',
     alternates: { canonical: '/listings' },
 };

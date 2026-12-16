@@ -27,6 +27,7 @@ const Navigation = ({ compact = false } = {}) => {
             label: 'Buy', 
             href: '/buy',
             dropdownItems: [
+                { label: 'Homes for Sale', href: '/buy#homes-for-sale' },
                 { label: 'Buyers Guide', href: '/buy#buyers-guide' },
                 { label: 'Mortgage Calculator', href: '/buy#mortgage-calculator' }, 
                 { label: 'Recent Sales', href: '/buy#buy-listings' },

@@ -53,14 +53,14 @@ const MarketingSection = () => {
                 <div className="mb-20">
                     <div className="mb-8">
                         <div className="inline-flex items-center gap-3 bg-slate-50 px-8 py-4 border border-gray-200">
-                            <MapPin className="h-5 w-5 text-blue-400" />
+                            <MapPin className="h-5 w-5 text-[#d8c39e]" />
                             <span className="text-sm font-medium tracking-[0.15em] uppercase">Strategic Marketing Excellence</span>
                         </div>
                     </div>
 
                     <h2 className="text-6xl lg:text-8xl font-extralight leading-[0.85] mb-8 tracking-tight text-gray-900">
                         COMPREHENSIVE
-                        <span className="block font-light text-blue-400 italic">
+                        <span className="block font-light text-[#d8c39e] italic">
                             EXPOSURE
                         </span>
                         <span className="block text-4xl lg:text-5xl font-thin tracking-wider text-gray-600">
@@ -68,7 +68,7 @@ const MarketingSection = () => {
                         </span>
                     </h2>
 
-                    <div className="w-24 h-px bg-gradient-to-r from-blue-100 to-transparent mb-8"></div>
+                    <div className="w-24 h-px bg-gradient-to-r from-[#d8c39e] to-transparent mb-8"></div>
 
                     <p className="text-xl text-gray-600 leading-relaxed font-light max-w-3xl">
                         Strategic placement across premium channels designed to attract discerning buyers
@@ -88,16 +88,16 @@ const MarketingSection = () => {
                             </p>
 
                             <div className="grid grid-cols-3 gap-8">
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium text-blue-400 mb-1">Premier Listings</div>
+                                <div className="border-l-2 border-[#d8c39e] pl-4">
+                                    <div className="text-lg font-medium text-[#d8c39e] mb-1">Premier Listings</div>
                                     <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Top-tier placement</div>
                                 </div>
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium text-blue-400 mb-1">National Reach</div>
+                                <div className="border-l-2 border-[#d8c39e] pl-4">
+                                    <div className="text-lg font-medium text-[#d8c39e] mb-1">National Reach</div>
                                     <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Coast to coast exposure</div>
                                 </div>
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium text-blue-400 mb-1">Luxury Channels</div>
+                                <div className="border-l-2 border-[#d8c39e] pl-4">
+                                    <div className="text-lg font-medium text-[#d8c39e] mb-1">Luxury Channels</div>
                                     <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">High-end buyer focus</div>
                                 </div>
                             </div>
@@ -126,7 +126,7 @@ const MarketingSection = () => {
                                     ))}
                                 </div>
                             </div>
-                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20"></div>
+                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-[#d8c39e]/20"></div>
                             <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-slate-900/10"></div>
                         </div>
                     </div>
@@ -147,13 +147,13 @@ const MarketingSection = () => {
                                 <div className="grid grid-cols-2 gap-6">
                                     {socialPlatforms.map((platform, index) => (
                                         <div key={index} className="flex items-center gap-3 py-2">
-                                            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                            <div className="w-2 h-2 bg-[#d8c39e] rounded-full"></div>
                                             <span className="text-gray-200 font-light">{platform}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
-                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20"></div>
+                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-[#d8c39e]/20"></div>
                             <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-white/10"></div>
                         </div>
 
@@ -167,12 +167,12 @@ const MarketingSection = () => {
                             </p>
 
                             <div className="grid grid-cols-2 gap-8">
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium text-blue-400 mb-1">Custom Design</div>
+                                <div className="border-l-2 border-[#d8c39e] pl-4">
+                                    <div className="text-lg font-medium text-[#d8c39e] mb-1">Custom Design</div>
                                     <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Tailored to you</div>
                                 </div>
-                                <div className="border-l-2 border-blue-400 pl-4">
-                                    <div className="text-lg font-medium text-blue-400 mb-1">Immersive Media</div>
+                                <div className="border-l-2 border-[#d8c39e] pl-4">
+                                    <div className="text-lg font-medium text-[#d8c39e] mb-1">Immersive Media</div>
                                     <div className="text-xs text-gray-400 uppercase tracking-[0.2em]">Photos & Tours</div>
                                 </div>
                             </div>
@@ -204,12 +204,12 @@ const MarketingSection = () => {
                         <div className="space-y-8">
                             <div className="bg-white/95 backdrop-blur-xl border border-gray-200/50 shadow-2xl p-10 relative">
                                 <h4 className="text-2xl font-light text-gray-900 mb-4">Visual Impact</h4>
-                                <div className="w-12 h-px bg-blue-500 mb-6"></div>
+                                <div className="w-12 h-px bg-[#d8c39e] mb-6"></div>
                                 <p className="text-gray-600 font-light leading-relaxed">
                                     Professional photography creates immediate emotional connection with potential buyers,
                                     showcasing your property&apos;s unique character and lifestyle potential.
                                 </p>
-                                <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20"></div>
+                                <div className="absolute -top-4 -right-4 w-8 h-8 bg-[#d8c39e]/20"></div>
                                 <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-slate-900/10"></div>
                             </div>
                         </div>
@@ -218,7 +218,7 @@ const MarketingSection = () => {
 
                 {/* Print Marketing */}
                 <section className="mb-20">
-                    <div className="bg-gradient-to-br from-slate-900/80 via-slate-800/60 to-blue-900/70 text-white relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-black/80 via-black/50 to-black/70 text-white relative overflow-hidden">
                         <div className="p-16">
                             <div className="grid lg:grid-cols-2 gap-16 items-center">
                                 <div>
@@ -232,7 +232,7 @@ const MarketingSection = () => {
                                     <div className="space-y-4">
                                         {printServices.map((service, index) => (
                                             <div key={index} className="flex items-center gap-4">
-                                                <div className="w-1.5 h-1.5 bg-blue-400 rounded-full"></div>
+                                                <div className="w-1.5 h-1.5 bg-[#d8c39e] rounded-full"></div>
                                                 <span className="text-gray-200 font-light">{service}</span>
                                             </div>
                                         ))}
@@ -241,10 +241,10 @@ const MarketingSection = () => {
 
                                 <div className="text-right">
                                     <div className="inline-block bg-white/10 backdrop-blur-sm p-10 border border-white/10 relative">
-                                        <div className="text-5xl font-extralight mb-3 text-blue-400">100%</div>
+                                        <div className="text-5xl font-extralight mb-3 text-[#d8c39e]">100%</div>
                                         <div className="text-gray-300 font-light">Custom-designed materials</div>
                                         <div className="text-gray-300 font-light">for each property</div>
-                                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500/20"></div>
+                                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-[#d8c39e]/20"></div>
                                         <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-white/10"></div>
                                     </div>
                                 </div>
@@ -257,7 +257,7 @@ const MarketingSection = () => {
                 <section className="text-center">
                     <div className="max-w-2xl mx-auto">
                         <h3 className="text-3xl font-light text-gray-900 mb-6">Ready to Begin?</h3>
-                        <div className="w-16 h-px bg-blue-500 mx-auto mb-8"></div>
+                        <div className="w-16 h-px bg-[#d8c39e] mx-auto mb-8"></div>
                         <p className="text-lg text-gray-600 font-light mb-12 leading-relaxed">
                             Experience the difference comprehensive marketing makes for your property&apos;s success.
                         </p>

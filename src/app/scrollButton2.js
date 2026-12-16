@@ -13,7 +13,7 @@ export default function ScrollToValuation() {
   return (
     <button
       onClick={handleScroll}
-      className="flex flex-col items-center text-blue-300 hover:text-blue-400 transition-colors duration-300 md:hidden"
+      className="flex flex-col items-center text-[#d8c39e] hover:text-[#d8c39e] transition-colors duration-300 md:hidden"
     >
       <span className="text-sm uppercase tracking-widest mb-2">
         See Home Valuation
