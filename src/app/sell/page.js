@@ -9,6 +9,7 @@ import Reveal from '../reveal';
 import Footer from '../footer';
 import SocialReels from '../lp/sell-my-home-san-clemente/socialReels';
 import ZillowShowcase from '../lp/sell-my-home-san-clemente/zillowShowcase';
+import MarketingPlan from '../lp/sell-my-home-san-clemente/marketingPlan';
 import SellPastSlide from '../sellpastslideshow';
 import ReviewQuote from '../reviewQuote';
 
@@ -341,6 +342,7 @@ export default function SellHomePage() {
                     title="Your home, in front of a million eyes a month."
                 />
                 <ZillowShowcase />
+                <MarketingPlan />
                 <div className="text-center pb-16 -mt-4">
                     <Link href="/how-i-market" className="f2 text-sm uppercase tracking-[0.2em] underline underline-offset-8 hover:text-black">See the full marketing plan</Link>
                 </div>
