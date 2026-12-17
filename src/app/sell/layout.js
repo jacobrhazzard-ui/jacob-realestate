@@ -1,3 +1,5 @@
+import { serif, sans } from '../fonts/lpFonts';
+
 export const metadata = {
   title: { absolute: 'Sell Your San Clemente Home | Free Valuation | Jacob Hazzard' },
   description: 'Thinking of selling in San Clemente or South Orange County? Get a free 24-hour home valuation from local REALTOR® Jacob Hazzard of Luxre Realty, plus an instant estimate.',
@@ -6,5 +8,5 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return <div className={`${serif.variable} ${sans.variable}`}>{children}</div>;
 }

@@ -1,10 +1,10 @@
 // Editorial type for Market Notes: a high-contrast serif for headlines,
 // a book serif for reading, and the site's Montserrat for small labels.
-import { Playfair_Display, Source_Serif_4, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const display = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], display: 'swap', variable: '--font-display' });
-export const serif = Source_Serif_4({ subsets: ['latin'], weight: ['400', '600'], style: ['normal', 'italic'], display: 'swap' });
-export const sans = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap' });
+export const display = localFont({ src: [{ path: '../fonts/playfair-display-latin-400-normal.woff2', weight: '400', style: 'normal' }, { path: '../fonts/playfair-display-latin-400-italic.woff2', weight: '400', style: 'italic' }, { path: '../fonts/playfair-display-latin-500-normal.woff2', weight: '500', style: 'normal' }, { path: '../fonts/playfair-display-latin-500-italic.woff2', weight: '500', style: 'italic' }, { path: '../fonts/playfair-display-latin-600-normal.woff2', weight: '600', style: 'normal' }, { path: '../fonts/playfair-display-latin-600-italic.woff2', weight: '600', style: 'italic' }, { path: '../fonts/playfair-display-latin-700-normal.woff2', weight: '700', style: 'normal' }, { path: '../fonts/playfair-display-latin-700-italic.woff2', weight: '700', style: 'italic' }], display: 'swap', variable: '--font-display' });
+export const serif = localFont({ src: [{ path: '../fonts/source-serif-4-latin-400-normal.woff2', weight: '400', style: 'normal' }, { path: '../fonts/source-serif-4-latin-400-italic.woff2', weight: '400', style: 'italic' }, { path: '../fonts/source-serif-4-latin-600-normal.woff2', weight: '600', style: 'normal' }, { path: '../fonts/source-serif-4-latin-600-italic.woff2', weight: '600', style: 'italic' }], display: 'swap' });
+export const sans = localFont({ src: [{ path: '../../../public/fonts/montserrat-latin-400-normal.woff2', weight: '400', style: 'normal' }, { path: '../../../public/fonts/montserrat-latin-500-normal.woff2', weight: '500', style: 'normal' }, { path: '../../../public/fonts/montserrat-latin-600-normal.woff2', weight: '600', style: 'normal' }], display: 'swap' });
 
 // Palette: paper, ink, hairline rules and one deep Pacific accent.
 export const ed = {

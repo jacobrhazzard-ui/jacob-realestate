@@ -218,7 +218,7 @@ export default function About() {
                                 </svg>
                             </div>
                             <div className="relative z-10">
-                                <div className="w-16 h-1 bg-blue-500 mb-6"></div>
+                                <div className="w-16 h-1 bg-[#d8c39e] mb-6"></div>
                                 <h3 className="text-2xl font-semibold mb-4 f1">Client-First Mindset</h3>
                                 <p className="text-gray-300 font-light f2">
                                     Your goals guide my every move. I listen, adapt, and act with your best interests at the forefront.

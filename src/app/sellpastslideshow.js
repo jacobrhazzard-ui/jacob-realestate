@@ -58,9 +58,9 @@ export default function PastSuccessSlideshow() {
                 </div>
                 <h2 className="text-6xl font-extralight mb-8 leading-tight tracking-tight">
                     PROVEN
-                    <span className="block text-blue-400 italic font-light">RESULTS</span>
+                    <span className="block text-[#d8c39e] italic font-light">RESULTS</span>
                 </h2>
-                <div className="w-24 h-px bg-blue-400 mx-auto"></div>
+                <div className="w-24 h-px bg-[#d8c39e] mx-auto"></div>
             </div>
             <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
@@ -92,7 +92,7 @@ export default function PastSuccessSlideshow() {
 
                                 {/* Badge */}
                                 <div className="absolute top-6 left-6 z-20">
-                                    <span className="bg-blue-400 text-white px-4 py-2 text-xs uppercase tracking-widest font-semibold">
+                                    <span className="bg-[#d8c39e] text-white px-4 py-2 text-xs uppercase tracking-widest font-semibold">
                                         {listing.badge}
                                     </span>
                                 </div>
@@ -107,7 +107,7 @@ export default function PastSuccessSlideshow() {
                                             </p>
                                         )}
                                         {listing.timeframe && (
-                                            <p className="text-lg text-blue-300 font-semibold">
+                                            <p className="text-lg text-[#d8c39e] font-semibold">
                                                 {listing.timeframe}
                                             </p>
                                         )}
@@ -118,7 +118,7 @@ export default function PastSuccessSlideshow() {
                             {/* Right: Content */}
                             <div className="p-12 flex flex-col justify-center relative z-20">
                                 <p
-                                    className="text-sm uppercase tracking-widest text-blue-400 font-semibold mb-3"
+                                    className="text-sm uppercase tracking-widest text-[#d8c39e] font-semibold mb-3"
                                     data-aos="fade-right"
                                 >
                                     {listing.address}
@@ -133,7 +133,7 @@ export default function PastSuccessSlideshow() {
                                 </h3>
 
                                 <h4
-                                    className="text-xl font-medium mb-6 text-blue-400"
+                                    className="text-xl font-medium mb-6 text-[#d8c39e]"
                                     data-aos="fade-right"
                                     data-aos-delay="150"
                                 >
@@ -151,7 +151,7 @@ export default function PastSuccessSlideshow() {
                                     <ul className="space-y-3 text-gray-200">
                                         {listing.highlights.map((point, idx) => (
                                             <li key={idx} className="flex items-start">
-                                                <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                                <div className="w-2 h-2 bg-[#d8c39e] rounded-full mt-2 mr-3 flex-shrink-0"></div>
                                                 <span className="text-base leading-relaxed">{point}</span>
                                             </li>
                                         ))}
@@ -161,7 +161,7 @@ export default function PastSuccessSlideshow() {
                                 <div className="mt-auto pt-6">
                                     <a
                                         href="/contact"
-                                        className="inline-flex items-center px-8 py-3 border-2 border-blue-400 text-blue-400 text-lg font-semibold uppercase tracking-wider hover:bg-blue-400 hover:text-gray-200 transition duration-300 group"
+                                        className="inline-flex items-center px-8 py-3 border-2 border-[#d8c39e] text-[#d8c39e] text-lg font-semibold uppercase tracking-wider hover:bg-[#d8c39e] hover:text-gray-200 transition duration-300 group"
                                         data-aos="fade-right"
                                         data-aos-delay="400"
                                     >

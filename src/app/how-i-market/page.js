@@ -5,6 +5,7 @@ import Navigation from '../navbar';
 import Footer from '../footer';
 import SocialReels from '../lp/sell-my-home-san-clemente/socialReels';
 import ZillowShowcase from '../lp/sell-my-home-san-clemente/zillowShowcase';
+import MarketingPlan from '../lp/sell-my-home-san-clemente/marketingPlan';
 
 // Public "How I Market Your Home" page. Reuses the social media and Zillow
 // Showcase sections from the seller ad landing page, so stats stay in one place.
@@ -43,6 +44,8 @@ export default function HowIMarketPage() {
       <SocialReels onCta={goContact} phone={PHONE} tel={TEL} title="Video tours buyers actually watch." />
 
       <ZillowShowcase />
+
+      <MarketingPlan />
 
       <section className="bg-[#1d4a5c] text-[#f5f1e7]">
         <div className="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center">

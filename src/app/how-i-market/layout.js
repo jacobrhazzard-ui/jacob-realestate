@@ -1,8 +1,6 @@
-import { Newsreader, Figtree } from 'next/font/google';
+import { serif, sans } from '../fonts/lpFonts';
 
 // Same type as the seller landing page: Newsreader (headings) + Figtree (text).
-const serif = Newsreader({ subsets: ['latin'], weight: ['300', '400', '500'], style: ['normal', 'italic'], variable: '--font-lp-serif', display: 'swap' });
-const sans = Figtree({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-lp-sans', display: 'swap' });
 
 const title = 'How I Market Your Home | Jacob Hazzard, San Clemente Realtor';
 const description = 'Zillow Showcase, video home tours seen by over a million people a month, and a launch plan built around your goals. See how Jacob Hazzard markets homes in San Clemente and Orange County.';

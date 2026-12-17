@@ -5,22 +5,20 @@ import Image from 'next/image';
 import { Play, X, Images, LayoutGrid, Rotate3d, Heart, Share2 } from 'lucide-react';
 
 // Showcase-style listing preview for 154 Avenida Miramar (Jacob's listing,
-// coming soon 12/09). Jacob's Showcase isn't live yet, so this is a replica of
-// the format, labeled as a preview. Photos: listing photo + stills from Jacob's
-// own reel of the home. When the real Showcase page is live, swap this for a
-// screen recording of it.
+// live on Zillow Showcase). Photos are the MLS listing photos, captured from the
+// live Showcase page on Dec 17, 2026. The main pane plays the ARCOA video tour
+// (muted loop, front photo as poster); the two side photos rotate.
 // Video tour of 154 Avenida Miramar by ARCOA (unlisted on Vimeo, 2:04).
 const VIMEO = { id: '1252847069', h: '7dbb6baad2' };
 const loopSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&background=1&dnt=1`;
 const fullSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&autoplay=1&dnt=1`;
 
 const photos = [
-  { src: '/listings/154-avenida-miramar.jpg', alt: 'Front of 154 Avenida Miramar' },
-  { src: '/listings/miramar/miramar-2.jpg', alt: 'Kitchen with hand-painted tile' },
-  { src: '/listings/miramar/miramar-3.jpg', alt: 'Living room' },
-  { src: '/listings/miramar/miramar-4.jpg', alt: 'Ocean view from the home' },
-  { src: '/listings/miramar/miramar-1.jpg', alt: 'Spanish-style exterior' },
-  { src: '/listings/miramar/miramar-5.jpg', alt: 'Courtyard' },
+  { src: '/listings/miramar/mls-front.jpg', alt: '154 Avenida Miramar at dusk' },
+  { src: '/listings/miramar/mls-porch.jpg', alt: 'Covered front porch' },
+  { src: '/listings/miramar/mls-living.jpg', alt: 'Living room with beamed ceiling' },
+  { src: '/listings/miramar/mls-ocean-view.jpg', alt: 'Ocean view from the rooftop deck' },
+  { src: '/listings/miramar/mls-courtyard.jpg', alt: 'Private courtyard' },
 ];
 
 export default function ShowcasePreview() {
@@ -31,7 +29,7 @@ export default function ShowcasePreview() {
   // Side photos rotate; the main pane plays the video tour (muted loop).
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setStill(true); return; }
-    const t = setInterval(() => setI((n) => (n + 1) % photos.length), 3000);
+    const t = setInterval(() => setI((n) => (n + 1) % (photos.length - 1)), 3000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
@@ -41,7 +39,8 @@ export default function ShowcasePreview() {
     return () => window.removeEventListener('keydown', onKey);
   }, [full]);
 
-  const side = [photos[i % photos.length], photos[(i + 1) % photos.length]];
+  const rest = photos.slice(1);
+  const side = [rest[i % rest.length], rest[(i + 1) % rest.length]];
 
   return (
     <figure>
@@ -60,7 +59,7 @@ export default function ShowcasePreview() {
               <iframe src={loopSrc} title="154 Avenida Miramar video tour (muted preview)" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" className="pointer-events-none absolute inset-0 h-full w-full scale-[1.15] border-0" />
             )}
             <span className="absolute top-3 left-3 rounded bg-[#e8462e] px-2 py-0.5 text-[11px] font-bold text-white">Showcase</span>
-            <span className="absolute top-3 left-[86px] rounded bg-white/95 px-2 py-0.5 text-[11px] font-semibold"><span className="text-[#e8462e]">●</span> Coming soon 12/09</span>
+            <span className="absolute top-3 left-[86px] rounded bg-white/95 px-2 py-0.5 text-[11px] font-semibold"><span className="text-[#e8462e]">●</span> For sale</span>
             <div className="absolute top-3 right-3 flex gap-1.5">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/95"><Heart className="h-3.5 w-3.5" aria-hidden="true" /></span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/95"><Share2 className="h-3.5 w-3.5" aria-hidden="true" /></span>
@@ -68,7 +67,7 @@ export default function ShowcasePreview() {
             <div className="absolute bottom-3 left-3 flex gap-1.5 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1 rounded bg-white/95 px-2 py-1"><Images className="h-3.5 w-3.5" aria-hidden="true" />Photos</span>
               <span className="inline-flex items-center gap-1 rounded bg-white/95 px-2 py-1"><LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />Floor plan</span>
-              <span className="inline-flex items-center gap-1 rounded bg-white/95 px-2 py-1"><Rotate3d className="h-3.5 w-3.5" aria-hidden="true" />Virtual tour</span>
+              <span className="inline-flex items-center gap-1 rounded bg-white/95 px-2 py-1"><Rotate3d className="h-3.5 w-3.5" aria-hidden="true" />3D tour</span>
             </div>
           </div>
           <div className="hidden sm:grid grid-rows-2 gap-1">
@@ -111,7 +110,7 @@ export default function ShowcasePreview() {
         </div>
       </div>
       <figcaption className="mt-3 text-[12px] leading-relaxed text-[#6b7275]">
-        Preview of a Showcase-style listing, shown with my upcoming listing at 154 Avenida Miramar. Illustration only; the live Showcase page on Zillow may look different. Video tour by ARCOA.
+        My listing at 154 Avenida Miramar on Zillow Showcase, with its MLS photos, 3D tour, floor plan and video tour. Video tour by ARCOA.
       </figcaption>
       {full && (
         <div role="dialog" aria-modal="true" aria-label="154 Avenida Miramar video tour" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4" onClick={() => setFull(false)}>
