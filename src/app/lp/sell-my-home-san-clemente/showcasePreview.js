@@ -6,10 +6,11 @@ import { Play, X, Images, LayoutGrid, Rotate3d, Heart, Share2 } from 'lucide-rea
 
 // Showcase-style listing preview for 154 Avenida Miramar (Jacob's listing,
 // live on Zillow Showcase). Photos are the MLS listing photos, captured from the
-// live Showcase page on Dec 17, 2026. The main pane rotates through them like the
-// real Showcase hero; the button opens the full ARCOA video tour.
+// live Showcase page on Dec 17, 2026. The main pane plays the ARCOA video tour
+// (muted loop, front photo as poster); the two side photos rotate.
 // Video tour of 154 Avenida Miramar by ARCOA (unlisted on Vimeo, 2:04).
 const VIMEO = { id: '1252847069', h: '7dbb6baad2' };
+const loopSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&background=1&dnt=1`;
 const fullSrc = `https://player.vimeo.com/video/${VIMEO.id}?h=${VIMEO.h}&autoplay=1&dnt=1`;
 
 const photos = [
@@ -28,7 +29,7 @@ export default function ShowcasePreview() {
   // Side photos rotate; the main pane plays the video tour (muted loop).
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setStill(true); return; }
-    const t = setInterval(() => setI((n) => (n + 1) % photos.length), 3000);
+    const t = setInterval(() => setI((n) => (n + 1) % (photos.length - 1)), 3000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
@@ -38,7 +39,8 @@ export default function ShowcasePreview() {
     return () => window.removeEventListener('keydown', onKey);
   }, [full]);
 
-  const side = [photos[(i + 1) % photos.length], photos[(i + 2) % photos.length]];
+  const rest = photos.slice(1);
+  const side = [rest[i % rest.length], rest[(i + 1) % rest.length]];
 
   return (
     <figure>
@@ -52,9 +54,10 @@ export default function ShowcasePreview() {
         {/* Gallery */}
         <div className="relative grid grid-cols-3 gap-1 h-56 sm:h-64 bg-[#f1f1f4]">
           <div className="relative col-span-3 sm:col-span-2 overflow-hidden">
-            {photos.map((p, n) => (
-              <Image key={p.src} src={p.src} alt={n === i ? p.alt : ''} fill sizes="(min-width: 1024px) 460px, 100vw" className={`object-cover transition-opacity duration-700 ${n === i ? 'opacity-100' : 'opacity-0'}`} />
-            ))}
+            <Image src={photos[0].src} alt={photos[0].alt} fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
+            {!still && (
+              <iframe src={loopSrc} title="154 Avenida Miramar video tour (muted preview)" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" className="pointer-events-none absolute inset-0 h-full w-full scale-[1.15] border-0" />
+            )}
             <span className="absolute top-3 left-3 rounded bg-[#e8462e] px-2 py-0.5 text-[11px] font-bold text-white">Showcase</span>
             <span className="absolute top-3 left-[86px] rounded bg-white/95 px-2 py-0.5 text-[11px] font-semibold"><span className="text-[#e8462e]">●</span> For sale</span>
             <div className="absolute top-3 right-3 flex gap-1.5">

@@ -7,9 +7,8 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 import PageVideoHero from '../home/pageVideoHero';
 import Reveal from '../reveal';
 import Footer from '../footer';
-import SocialReels from '../lp/sell-my-home-san-clemente/socialReels';
+import { SOCIAL, followersLabel } from '../lp/sell-my-home-san-clemente/socialReels';
 import ZillowShowcase from '../lp/sell-my-home-san-clemente/zillowShowcase';
-import MarketingPlan from '../lp/sell-my-home-san-clemente/marketingPlan';
 import SellPastSlide from '../sellpastslideshow';
 import ReviewQuote from '../reviewQuote';
 
@@ -333,18 +332,31 @@ export default function SellHomePage() {
             </section>
 
             <ReviewQuote index={1} />
-            {/* How I market your home: same stats as /how-i-market */}
+            {/* Marketing preview; the full plan lives on /how-i-market */}
             <div id="how-i-market" className="lp-sans bg-[#f5f1e7] text-[#1e2a2e]">
-                <SocialReels
-                    onCta={(e) => { e.preventDefault(); document.getElementById('property-valuation')?.scrollIntoView({ behavior: 'smooth' }); }}
-                    phone="(949) 291-9395"
-                    tel="tel:+19492919395"
-                    title="Your home, in front of a million eyes a month."
-                />
+                <section className="bg-[#12303d] text-[#f5f1e7]">
+                    <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+                        <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#c9a96e]">How I market your home</p>
+                        <h2 className="mt-3 lp-serif text-4xl sm:text-5xl font-light leading-[1.08] max-w-3xl">Your home, in front of a <em className="text-[#c9a96e] not-italic">million eyes</em> a month.</h2>
+                        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+                            {[
+                                [SOCIAL.monthlyViews, 'Views a month across my socials'],
+                                [followersLabel, 'Followers on Instagram, Facebook & TikTok'],
+                                [SOCIAL.topVideoViews, 'Views on my most-viewed video'],
+                                ['Showcase', 'Premium Zillow listing for your home'],
+                            ].map(([v, l]) => (
+                                <div key={l}>
+                                    <p className="lp-serif text-4xl font-light">{v}</p>
+                                    <p className="mt-1 text-[13px] text-[#d3dee2]">{l}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
                 <ZillowShowcase />
-                <MarketingPlan />
-                <div className="text-center pb-16 -mt-4">
-                    <Link href="/how-i-market" className="f2 text-sm uppercase tracking-[0.2em] underline underline-offset-8 hover:text-black">See the full marketing plan</Link>
+                <div className="text-center py-14 bg-[#ede7d9]">
+                    <p className="lp-serif text-2xl sm:text-3xl font-light">Photography, video, drone, 3D tours, social, email and more.</p>
+                    <Link href="/how-i-market" className="mt-6 inline-flex items-center rounded-md bg-[#12303d] text-[#f5f1e7] px-6 py-4 font-semibold hover:bg-[#1d4a5c] transition">See the full marketing plan</Link>
                 </div>
             </div>
             <SellPastSlide />
