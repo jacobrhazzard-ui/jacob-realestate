@@ -7,7 +7,8 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 import PageVideoHero from '../home/pageVideoHero';
 import Reveal from '../reveal';
 import Footer from '../footer';
-import MarketingSection from './marketing';
+import SocialReels from '../lp/sell-my-home-san-clemente/socialReels';
+import ZillowShowcase from '../lp/sell-my-home-san-clemente/zillowShowcase';
 import SellPastSlide from '../sellpastslideshow';
 import ReviewQuote from '../reviewQuote';
 
@@ -331,7 +332,19 @@ export default function SellHomePage() {
             </section>
 
             <ReviewQuote index={1} />
-            <MarketingSection />
+            {/* How I market your home: same stats as /how-i-market */}
+            <div id="how-i-market" className="lp-sans bg-[#f5f1e7] text-[#1e2a2e]">
+                <SocialReels
+                    onCta={(e) => { e.preventDefault(); document.getElementById('property-valuation')?.scrollIntoView({ behavior: 'smooth' }); }}
+                    phone="(949) 291-9395"
+                    tel="tel:+19492919395"
+                    title="Your home, in front of a million eyes a month."
+                />
+                <ZillowShowcase />
+                <div className="text-center pb-16 -mt-4">
+                    <Link href="/how-i-market" className="f2 text-sm uppercase tracking-[0.2em] underline underline-offset-8 hover:text-black">See the full marketing plan</Link>
+                </div>
+            </div>
             <SellPastSlide />
 
             {/* CTA */}

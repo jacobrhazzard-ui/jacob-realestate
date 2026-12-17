@@ -7,10 +7,10 @@ import Image from 'next/image';
 // loops saved in /public/reels/<code>.mp4 + .jpg). Tapping one opens the full
 // reel on Instagram. To swap a reel: add its loop + cover to /public/reels and
 // change the code below (the code is in the reel's link: instagram.com/reel/<code>/).
-// Counts were read from Instagram, TikTok and Facebook on Dec 4, 2026.
+// Instagram count read Dec 17, 2026; TikTok and Facebook read Dec 4, 2026.
 export const SOCIAL = {
-  asOf: 'December 4, 2026',
-  instagram: { handle: 'jacobrhazzard', url: 'https://www.instagram.com/jacobrhazzard/', followers: 9438, posts: 440 },
+  asOf: 'December 2026',
+  instagram: { handle: 'jacobrhazzard', url: 'https://www.instagram.com/jacobrhazzard/', followers: 9942, posts: 447 },
   tiktok: { handle: 'jacobrhazzard', url: 'https://www.tiktok.com/@jacobrhazzard', followers: 1608, likes: '172.5K' },
   youtube: { url: 'https://www.youtube.com/@jacobhazzardrealestate' },
   // Facebook shows this rounded (8.9K followers).
