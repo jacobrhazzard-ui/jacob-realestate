@@ -122,7 +122,7 @@ export const posts = [
       {
         type: 'takeaways',
         items: [
-          { who: 'sellers', title: 'If you are selling', text: 'San Clemente homes that closed in November sold in a median 21 days at 98.3% of list price, according to CRMLS, even as national contract signings fell. Well-priced homes here are still finding buyers, and lower rates can only help.' },
+          { who: 'sellers', title: 'If you are selling', text: 'San Clemente homes that closed in November sold in a median 21 days at 98.3% of list price, according to CRMLS, even as national contract signings fell. Well-priced homes here are still finding buyers.' },
           { who: 'buyers', title: 'If you are buying', text: 'The 30-year average fell to 7.15%, according to Freddie Mac, and NAR’s chief economist said buyers are in a strong position to negotiate with pending sales this low. Run your numbers in the calculator above and ask your lender how a rate lock works before you write an offer.' },
         ],
       },
