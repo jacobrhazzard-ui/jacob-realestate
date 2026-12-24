@@ -42,6 +42,13 @@ export const posts = [
     body: [
       { type: 'lede', text: 'The week before Christmas is the quietest week of the year for listings, and San Clemente is right on schedule. From December 16 to 21, no new homes came on the market, according to CRMLS, and the number of homes for sale slipped to 83 from 87 a week ago.' },
       { type: 'p', text: 'Mortgage rates gave buyers a small holiday gift. The 30-year average fell to 7.15% from 7.23%, its lowest level in over a month, according to Freddie Mac.' },
+      {
+        type: 'photo',
+        src: '/photos/holiday/hazzard-christmas-card-2026.jpg',
+        alt: 'The Hazzards’ 2026 Christmas card: Jacob, his wife and their mini dachshund Hazel on the beach, with the words Merry Christmas and Happy New Year',
+        aspect: 'aspect-[7/5]',
+        caption: 'Merry Christmas and Happy New Year from our family to yours. Thank you for a wonderful 2026.',
+      },
       { type: 'h2', text: 'Around Town' },
       {
         type: 'event',
